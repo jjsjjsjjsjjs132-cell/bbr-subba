@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathe BBR Master-Trainer 2026 — Smart-Learning Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bbr-gradient: linear-gradient(90deg, #ff2a9d 0%, #ff8c42 32%, #e8f529 56%, #8b5cf6 82%, #5b3df5 100%);
+      --bbr-gradient-diag: linear-gradient(135deg, #ff2a9d 0%, #ff8c42 35%, #e8f529 60%, #5b3df5 100%);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f5fb;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Neon-Pink-Gelb-Violett Farbverlauf */
+    .bbr-bg-gradient {
+      background: var(--bbr-gradient);
+    }
+
+    .bbr-bg-gradient-diag {
+      background: var(--bbr-gradient-diag);
+    }
+
+    .bbr-text-gradient {
+      background: linear-gradient(90deg, #e11d74 0%, #ea580c 42%, #5b3df5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Helle, kontrastreiche Karten mit feinem Neon-Akzent */
+    .bbr-card {
+      background: #ffffff;
+      border-radius: 1.35rem;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .bbr-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 34px -10px rgba(91, 61, 245, 0.14);
+    }
+
+    .bbr-btn {
+      background: var(--bbr-gradient);
+      color: #ffffff;
+      font-weight: 800;
+      text-shadow: 0 1px 3px rgba(15, 23, 42, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 6px 20px rgba(255, 42, 157, 0.28), 0 4px 14px rgba(91, 61, 245, 0.24);
+    }
+    .bbr-btn:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.04);
+      box-shadow: 0 10px 26px rgba(255, 42, 157, 0.38), 0 6px 20px rgba(91, 61, 245, 0.34);
+    }
+    .bbr-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Duolingo-Style 3D Station Node */
+    .duo-node {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+      box-shadow: 0 7px 0 #cbd5e1, 0 12px 22px rgba(15, 23, 42, 0.14);
+    }
+    .duo-node:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+    .duo-node:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #cbd5e1, 0 4px 10px rgba(15, 23, 42, 0.12);
+    }
+    .duo-node-active {
+      background: var(--bbr-gradient-diag);
+      box-shadow: 0 7px 0 #4328c9, 0 14px 28px rgba(255, 42, 157, 0.32);
+    }
+    .duo-node-active:active {
+      box-shadow: 0 2px 0 #4328c9, 0 6px 12px rgba(255, 42, 157, 0.25);
+    }
+    .duo-node-done {
+      background: linear-gradient(135deg, #10b981 0%, #84cc16 100%);
+      box-shadow: 0 7px 0 #047857, 0 12px 22px rgba(16, 185, 129, 0.28);
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.16); opacity: 0.15; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2.2s infinite ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .coach-pop {
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom Range Slider im Farbverlauf */
+    input[type="range"].bbr-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bbr-gradient);
+      outline: none;
+    }
+    input[type="range"].bbr-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #5b3df5;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.3);
+      cursor: pointer;
+    }
+
+    /* Echtes kariertes Mathe-Schmierblatt (5mm Kästchen-Look) */
+    .math-grid-paper {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.22) 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-position: -1px -1px;
+    }
+
+    .math-grid-textarea {
+      background: transparent;
+      line-height: 22px;
+      font-family: 'Inter', monospace;
+      color: #0f172a;
+      resize: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================================================================= -->
+  <!-- 1. FIXIERTE DUOLINGO-STYLE TOP-BAR (PROZENT + AKTUELL + MODUS-BUTTON)    -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+    <!-- Dünner Neon-Akzentstreifen ganz oben -->
+    <div class="h-1.5 w-full bbr-bg-gradient"></div>
+
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2">
+      <div class="flex items-center justify-between gap-2 sm:gap-3 overflow-x-auto no-scrollbar">
+
+        <!-- 1. Prozent-Anzeige (% bereit + Fortschrittsbalken) -->
+        <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-2.5 py-1.5 shrink-0">
+          <div class="w-7 h-7 rounded-xl bbr-bg-gradient-diag flex items-center justify-center text-white font-black text-[11px] shadow-sm shrink-0">
+            BBR
+          </div>
+          <div class="min-w-[92px] sm:min-w-[116px]">
+            <div class="flex items-center justify-between gap-1">
+              <span id="top-ready-percent" class="text-xs font-black text-slate-900">0% bereit</span>
+              <span class="text-[10px] font-bold text-slate-400">Ziel</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+              <div id="top-ready-bar" class="h-full bbr-bg-gradient rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Aktuelles Lernthema (Anzeige + schneller Themen-Wechsel) -->
+        <div class="flex items-center gap-1.5 bg-violet-50/90 border border-violet-200/90 rounded-2xl px-2.5 py-1.5 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse shrink-0"></span>
+          <span class="text-[11px] font-bold text-slate-500 hidden md:inline">Thema:</span>
+          <select
+            id="top-topic-select"
+            aria-label="Aktuelles Lernthema wechseln"
+            onchange="handleTopTopicChange(this.value)"
+            class="bg-transparent text-xs sm:text-sm font-black text-slate-900 outline-none cursor-pointer pr-1 max-w-[145px] sm:max-w-[205px] truncate"
+          >
+            <option value="smart">✨ Smart-Mix (Alle 5)</option>
+            <option value="prozent">💰 Prozent &amp; Zins</option>
+            <option value="funktionen">📈 Lineare Funktionen</option>
+            <option value="geometrie">📐 Geometrie &amp; Pyth.</option>
+            <option value="stochastik">🎲 Wahrscheinlichkeit</option>
+            <option value="terme">✖️ Terme &amp; Gleich.</option>
+            <option value="sprint">🏆 Abschluss-Sprint</option>
+          </select>
+        </div>
+
+        <!-- 3. XP, Level und Streak-Flamme -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-2xl px-2.5 py-1.5 text-xs font-black text-amber-800" title="Aktuelle Antwort-Serie">
+            <span>🔥</span>
+            <span id="top-streak">0</span>
+          </div>
+          <div class="flex items-center gap-1 bg-pink-50 border border-pink-200 rounded-2xl px-2.5 py-1.5 text-xs font-black text-pink-700" title="Gesammelte Erfahrungspunkte">
+            <span>⚡</span>
+            <span id="top-xp">0</span><span class="hidden sm:inline">XP</span>
+          </div>
+          <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 rounded-2xl px-2.5 py-1.5 text-xs font-black text-indigo-800" title="Aktuelles Level">
+            <span>🏆</span>
+            <span>Lvl <span id="top-level">1</span></span>
+          </div>
+        </div>
+
+        <!-- 4. Prominenter Modus-Auswahl-Button (öffnet Pop-up-Fenster) -->
+        <button
+          type="button"
+          onclick="openModeModal()"
+          aria-haspopup="dialog"
+          aria-controls="mode-modal"
+          class="bbr-btn rounded-2xl px-3 sm:px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shrink-0"
+        >
+          <span id="top-mode-icon">🎯</span>
+          <span class="whitespace-nowrap">Modus: <strong id="top-mode-label">BBR Smart-Trainer</strong></span>
+          <span class="text-xs opacity-90">▾</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- 2. POP-UP MODUS-FENSTER (MODAL OVERLAY MIT BLUR-HINTERGRUND)            -->
+  <!-- ======================================================================= -->
+  <div
+    id="mode-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mode-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md"
+    onclick="if(event.target === this) closeModeModal()"
+  >
+    <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden coach-pop max-h-[90vh] flex flex-col">
+      <!-- Modal Header im Neon-Verlauf -->
+      <div class="bbr-bg-gradient p-5 sm:p-6 text-white flex items-center justify-between">
+        <div>
+          <span class="inline-block bg-slate-950/75 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1.5">
+            Lern-Zentrale • Mathe BBR 2026
+          </span>
+          <h2 id="mode-modal-title" class="text-xl sm:text-2xl font-black tracking-tight drop-shadow-sm">
+            Wähle deinen Lern- &amp; Prüfungsmodus
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeModeModal()"
+          aria-label="Fenster schließen"
+          class="w-10 h-10 rounded-2xl bg-slate-950/70 hover:bg-slate-950 text-white font-black text-lg flex items-center justify-center transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Karten-Grid -->
+      <div id="mode-modal-grid" class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Wird dynamisch mit aktuellen Teil-Fortschritten befüllt -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <span>💾 Dein kompletter Lernstand wird automatisch gespeichert.</span>
+        <button type="button" onclick="resetAllProgress()" class="text-rose-600 hover:text-rose-700 font-bold underline cursor-pointer">
+          Fortschritt zurücksetzen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- HAUPTINHALT DER APP                                                     -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- MODUS 1: SMART-TRAINER (DUOLINGO LERNPFAD + INTERLEAVING ARENA)       -->
+    <!-- ===================================================================== -->
+    <section id="view-trainer" class="space-y-6">
+
+      <!-- Neon-Hero & Turbo-Lernprinzip Banner -->
+      <div class="bbr-bg-gradient rounded-3xl p-5 sm:p-6 text-white shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 bg-slate-950/75 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+              <span>🧠</span>
+              <span>Turbo-Lernprinzip (Dunlosky-Methode: Active Recall + Interleaving)</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-sm">
+              In minimaler Zeit maximal BBR-fit!
+            </h1>
+            <p class="text-xs sm:text-sm font-semibold text-white/95 mt-1 leading-relaxed">
+              Statt passiv zu lesen, löst du aktive Prüfungsaufgaben im wechselnden Mix. Fehler kommen automatisch nach 2 Aufgaben wieder, bis sie sicher sitzen!
+            </p>
+          </div>
+
+          <!-- Umschalter: Smart-Mix (Interleaving) vs. Gezielter Themen-Pfad -->
+          <div class="bg-slate-950/85 p-2 rounded-2xl flex flex-col sm:flex-row gap-1.5 shrink-0 backdrop-blur-md">
+            <button
+              type="button"
+              id="btn-strategy-smart"
+              onclick="setLearningStrategy('smart')"
+              class="bbr-btn text-xs sm:text-sm px-3.5 py-2.5 rounded-xl cursor-pointer text-left sm:text-center"
+            >
+              🚀 Smart-Mix (Interleaving)
+            </button>
+            <button
+              type="button"
+              id="btn-strategy-topic"
+              onclick="setLearningStrategy('topic')"
+              class="text-slate-200 hover:bg-white/10 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer text-left sm:text-center"
+            >
+              🎯 Gezielter Themen-Pfad
+            </button>
+          </div>
+        </div>
+
+        <!-- Spaced Repetition Status-Leiste -->
+        <div class="mt-4 pt-3.5 border-t border-white/25 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="strategy-status-text" class="bg-slate-950/70 px-3 py-1 rounded-full">
+              ✨ Smart-Mix aktiv: Alle BBR-Themen wechseln sich prüfungsnah ab.
+            </span>
+            <span id="sr-queue-badge" class="hidden bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-full animate-pulse">
+              🔁 Wiederholungs-Schleife aktiv: 1 Aufgabe vorgemerkt
+            </span>
+          </div>
+          <button
+            type="button"
+            onclick="togglePathDrawer()"
+            id="btn-toggle-path"
+            class="bg-white/20 hover:bg-white/30 text-white font-extrabold px-3 py-1 rounded-full transition cursor-pointer"
+          >
+            🗺️ Lernpfad ein-/ausblenden
+          </button>
+        </div>
+      </div>
+
+      <!-- DUOLINGO-STYLE S-KURVEN-LERNPFAD (6 BBR-STATIONEN) -->
+      <div id="duolingo-path-card" class="bbr-card p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider bbr-text-gradient">Dein Prüfungs-Lernpfad</span>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900">6 BBR-Stationen zum Meistern</h2>
+            <p class="text-xs text-slate-500">Klicke auf eine Station, um gezielt dieses Thema zu trainieren, oder starte direkt mit „Weiterlernen“.</p>
+          </div>
+          <button
+            type="button"
+            onclick="continueNextBestStation()"
+            class="bbr-btn rounded-2xl px-5 py-3 text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0"
+          >
+            <span>▶ Weiterlernen</span>
+          </button>
+        </div>
+
+        <!-- Geschwungene S-Kurve mit den 6 Etappen-Buttons -->
+        <div id="s-curve-path" class="relative max-w-xl mx-auto py-2 space-y-5">
+          <!-- Wird per JS gerendert -->
+        </div>
+      </div>
+
+      <!-- AKTIVE AUFGABEN-ARENA -->
+      <div id="task-arena-card" class="bbr-card p-5 sm:p-7 border-2 border-indigo-100">
+        <!-- Obere Badges & Filter -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4 pb-4 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-badge" class="bbr-bg-gradient text-white font-black text-xs uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
+              Thema
+            </span>
+            <span id="q-calc-badge" class="text-xs font-extrabold px-3.5 py-1 rounded-full border">
+              🚫 Pflichtteil: Ohne Taschenrechner
+            </span>
+            <span id="q-repeat-badge" class="hidden text-xs font-black px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+              🔁 Spaced Repetition (Wiederholung)
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="quiz-calc-filter" onchange="generateNewQuestion()" class="bg-slate-100 hover:bg-slate-200/70 border border-slate-200 text-slate-800 text-xs font-bold rounded-xl px-3 py-1.5 outline-none cursor-pointer">
+              <option value="alle">📋 Alle Prüfungsteile</option>
+              <option value="no-calc">🚫 Nur Pflichtteil (Ohne TR)</option>
+              <option value="with-calc">🖩 Nur Teil 2 (Mit TR)</option>
+            </select>
+            <span id="q-number" class="text-xs font-bold text-slate-400">Aufgabe #1</span>
+          </div>
+        </div>
+
+        <!-- Aufgabentext -->
+        <p id="q-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-relaxed mb-6">
+          Lade Aufgabe...
+        </p>
+
+        <!-- Eingabe-Bereich -->
+        <div id="q-input-area" class="space-y-4"></div>
+
+        <!-- Kleiner Denkanstoß Box -->
+        <div id="q-prehint-box" class="hidden mt-4 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-sm text-amber-950 coach-pop">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg">💡</span>
+            <div>
+              <strong class="text-amber-800 block text-xs uppercase tracking-wider mb-0.5">Kleiner Denkanstoß (ohne Lösung zu verraten):</strong>
+              <span id="q-prehint-text" class="font-medium"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DUOLINGO-COACH-CARD (NACH PRÜFEN ODER LÖSUNG ZEIGEN) -->
+        <div id="q-coach-panel" class="hidden mt-6 space-y-4 coach-pop">
+          <!-- 1. Motivierendes Banner -->
+          <div id="q-coach-banner" class="p-4 sm:p-5 rounded-2xl border-2 flex items-start gap-3.5">
+            <div id="q-coach-avatar" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-sm">
+              🎉
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 id="q-coach-title" class="text-base sm:text-lg font-black">Stark gelöst!</h4>
+                <span id="q-coach-xp-pill" class="text-xs font-black px-3 py-1 rounded-full"></span>
+              </div>
+              <p id="q-coach-msg" class="text-sm sm:text-base mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- 2. Schritt-für-Schritt-Rechenweg -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <h4 class="text-xs font-black uppercase tracking-wider text-indigo-700 mb-2.5">📝 Schritt-für-Schritt-Rechenweg:</h4>
+            <div id="q-solution-steps" class="space-y-1.5 text-sm sm:text-base text-slate-800 leading-relaxed"></div>
+          </div>
+
+          <!-- 3. Zwei-Spalten-Grid: BBR-Prüfungs-Tipp + Mathe-Funfact -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="text-lg">⚠️</span>
+                <span class="text-xs font-black uppercase tracking-wider text-rose-700">BBR-Prüfungs-Tipp &amp; Stolperfalle</span>
+              </div>
+              <p id="q-exam-tip" class="text-xs sm:text-sm text-slate-800 leading-relaxed"></p>
+            </div>
+
+            <div class="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="text-lg">🤯</span>
+                <span class="text-xs font-black uppercase tracking-wider text-indigo-700">Wusstest du schon? (Mathe-Funfact)</span>
+              </div>
+              <p id="q-funfact" class="text-xs sm:text-sm text-slate-800 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-6 pt-5 border-t border-slate-100">
+          <button type="button" onclick="checkAnswer()" id="btn-check-answer" class="bbr-btn rounded-2xl px-6 py-3 text-sm sm:text-base cursor-pointer">
+            Antwort prüfen ✓
+          </button>
+          <button type="button" onclick="showPreHint()" id="btn-prehint" class="bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold rounded-2xl px-4 py-3 text-sm sm:text-base transition cursor-pointer">
+            💡 Kleiner Denkanstoß
+          </button>
+          <button type="button" onclick="revealSolutionAndCoach()" id="btn-skip-solution" class="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold rounded-2xl px-4 py-3 text-sm sm:text-base transition cursor-pointer">
+            🤷 Lösung &amp; Tipp zeigen
+          </button>
+          <button type="button" onclick="generateNewQuestion()" class="ml-auto bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-2xl px-5 py-3 text-sm sm:text-base shadow-sm transition cursor-pointer">
+            Nächste Aufgabe →
+          </button>
+        </div>
+      </div>
+
+      <!-- PRÜFUNGS-ARBEITSPLATZ: KARIERTES SCHMIERBLATT + KONTEXT-TASCHENRECHNER -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Kariertes Schmierblatt -->
+        <div class="lg:col-span-7 bbr-card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bbr-bg-gradient text-white font-black text-xs uppercase px-2.5 py-1 rounded-lg">Kariertes Schmierblatt</span>
+              <span class="text-xs text-slate-500 hidden sm:inline">Nebenrechnungen &amp; Skizzen</span>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" id="auto-clear-sheet" checked class="accent-pink-500 rounded" />
+              <span>Bei neuer Aufgabe leeren</span>
+            </label>
+          </div>
+          <div id="quiz-sheet-mount"></div>
+        </div>
+
+        <!-- Taschenrechner (nur bei Teil 2 aktiv, im Pflichtteil gesperrt) -->
+        <div class="lg:col-span-5 bbr-card p-4 sm:p-5">
+          <div id="quiz-calc-active-box">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 border border-emerald-300 font-black text-xs uppercase px-2.5 py-1 rounded-lg">🖩 Teil 2: TR erlaubt</span>
+              <button type="button" onclick="transferCalcToAnswer()" class="text-xs font-extrabold bbr-btn px-3 py-1.5 rounded-xl cursor-pointer">
+                Ergebnis ins Antwortfeld ↑
+              </button>
+            </div>
+            <div id="quiz-calc-mount"></div>
+          </div>
+
+          <div id="quiz-calc-locked-box" class="hidden py-10 px-4 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 border border-rose-300 flex items-center justify-center text-2xl">
+              🚫
+            </div>
+            <h4 class="text-lg font-black text-slate-900">Pflichtteil: Ohne Taschenrechner</h4>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
+              In diesem Prüfungsteil ist <strong>nur dein Schmierblatt</strong> links erlaubt. Rechne schriftlich oder im Kopf!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUS 2: BBR-SPICKZETTEL (15 KERNFORMELN)                             -->
+    <!-- ===================================================================== -->
+    <section id="view-spickzettel" class="hidden space-y-6">
+      <div class="bbr-card p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider bbr-text-gradient">Kompakt-Formelsammlung</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900">Die 15 wichtigsten BBR-Kernformeln</h2>
+          </div>
+          <div class="text-xs font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200 px-3.5 py-2 rounded-xl">
+            Abgehakt: <span id="sheet-checked-count">0</span> / 15 Formeln
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <input
+            type="text"
+            id="formula-search"
+            oninput="renderCheatsheet()"
+            placeholder="Suche nach Formel oder Begriff (z. B. Pythagoras, Rabatt, Zylinder, Steigung)..."
+            class="flex-1 bg-slate-50 border border-slate-300 focus:border-pink-500 rounded-xl py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 outline-none"
+          />
+          <div class="flex flex-wrap gap-1.5" id="topic-filters">
+            <button type="button" onclick="setTopicFilter('alle')" data-topic="alle" class="filter-chip bbr-btn text-xs py-2 px-3 rounded-xl cursor-pointer">Alle</button>
+            <button type="button" onclick="setTopicFilter('prozent')" data-topic="prozent" class="filter-chip bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold py-2 px-3 rounded-xl cursor-pointer">Prozent &amp; Zins</button>
+            <button type="button" onclick="setTopicFilter('funktionen')" data-topic="funktionen" class="filter-chip bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold py-2 px-3 rounded-xl cursor-pointer">Funktionen</button>
+            <button type="button" onclick="setTopicFilter('geometrie')" data-topic="geometrie" class="filter-chip bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold py-2 px-3 rounded-xl cursor-pointer">Geometrie</button>
+            <button type="button" onclick="setTopicFilter('stochastik')" data-topic="stochastik" class="filter-chip bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold py-2 px-3 rounded-xl cursor-pointer">Wahrscheinlichkeit</button>
+            <button type="button" onclick="setTopicFilter('terme')" data-topic="terme" class="filter-chip bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold py-2 px-3 rounded-xl cursor-pointer">Gleichungen</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cheatsheet-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUS 3: FREIES KARIERTES SCHMIERBLATT & TASCHENRECHNER               -->
+    <!-- ===================================================================== -->
+    <section id="view-werkstatt" class="hidden space-y-6">
+      <div class="bbr-card p-5 sm:p-6">
+        <span class="text-xs font-black uppercase tracking-wider bbr-text-gradient">Freies Arbeiten</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">Kariertes Schmierblatt &amp; BBR-Taschenrechner</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Perfekt zum Zeichnen von Skizzen, Koordinatensystemen oder für eigene Hausaufgaben.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bbr-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="bbr-bg-gradient text-white font-black text-xs uppercase px-3 py-1 rounded-full">Kariertes Mathe-Blatt</span>
+            <span class="text-xs text-slate-500">Zeichnen mit Maus/Touch oder Tippen</span>
+          </div>
+          <div id="free-sheet-mount"></div>
+        </div>
+
+        <div class="lg:col-span-5 bbr-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="bbr-bg-gradient text-white font-black text-xs uppercase px-3 py-1 rounded-full">Wissenschaftlicher BBR-TR</span>
+            <span class="text-xs text-slate-500">Mit π, √, x², %, Klammern</span>
+          </div>
+          <div id="free-calc-mount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUS 4: INTERAKTIVE RECHNER & FUNKTIONSPLOTTER                       -->
+    <!-- ===================================================================== -->
+    <section id="view-rechner" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Tool 1: Prozent-Löser -->
+        <div class="bbr-card p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <span class="bbr-bg-gradient text-white font-black text-xs uppercase px-3 py-1 rounded-full">Tool 1 • Prozentrechnung</span>
+            <h3 class="text-xl font-black text-slate-900 mt-3 mb-1">Prozent-Löser (G, W, p%)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">Gib <strong>genau 2 Werte</strong> ein – der 3. Wert samt Rechenweg wird sofort berechnet.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <div>
+                <label class="block text-xs font-bold text-pink-600 mb-1">Grundwert G (100%)</label>
+                <input type="number" step="any" id="calc-g" oninput="solvePercent()" placeholder="z. B. 200" class="w-full bg-slate-50 border border-slate-300 focus:border-pink-500 rounded-xl p-2.5 text-slate-900 font-bold outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-orange-600 mb-1">Prozentwert W</label>
+                <input type="number" step="any" id="calc-w" oninput="solvePercent()" placeholder="z. B. 30" class="w-full bg-slate-50 border border-slate-300 focus:border-orange-500 rounded-xl p-2.5 text-slate-900 font-bold outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-indigo-600 mb-1">Prozentsatz p (%)</label>
+                <input type="number" step="any" id="calc-p" oninput="solvePercent()" placeholder="z. B. 15" class="w-full bg-slate-50 border border-slate-300 focus:border-indigo-500 rounded-xl p-2.5 text-slate-900 font-bold outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div id="percent-result-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm text-slate-700">
+            Gib zwei beliebige Werte ein (z. B. G = 250 und p = 20), um das Ergebnis zu sehen.
+          </div>
+          <button type="button" onclick="clearPercentCalc()" class="mt-3 text-xs font-bold text-slate-500 hover:text-slate-900 self-end cursor-pointer">Felder leeren ↺</button>
+        </div>
+
+        <!-- Tool 2: Pythagoras-Visualizer -->
+        <div class="bbr-card p-5 sm:p-6">
+          <span class="bbr-bg-gradient text-white font-black text-xs uppercase px-3 py-1 rounded-full">Tool 2 • Geometrie</span>
+          <h3 class="text-xl font-black text-slate-900 mt-3 mb-1">Pythagoras-Rechner (a² + b² = c²)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">Wähle die gesuchte Seite aus und gib die zwei bekannten Seiten ein.</p>
+
+          <div class="flex flex-col sm:flex-row gap-4 items-center mb-4">
+            <svg viewBox="0 0 210 150" class="w-44 h-32 shrink-0 bg-slate-900 rounded-2xl p-2 shadow-inner">
+              <defs>
+                <linearGradient id="triGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff2a9d" />
+                  <stop offset="50%" stop-color="#e8f529" />
+                  <stop offset="100%" stop-color="#5b3df5" />
+                </linearGradient>
+              </defs>
+              <polygon points="35,20 35,125 175,125" fill="rgba(255,42,157,0.16)" stroke="url(#triGrad)" stroke-width="3" stroke-linejoin="round" />
+              <path d="M 35,107 L 53,107 L 53,125" fill="none" stroke="#e8f529" stroke-width="2" />
+              <circle cx="43" cy="117" r="2" fill="#e8f529" />
+              <text x="15" y="78" fill="#ff2a9d" font-size="14" font-weight="bold">a</text>
+              <text x="100" y="142" fill="#ff8c42" font-size="14" font-weight="bold">b</text>
+              <text x="105" y="65" fill="#e8f529" font-size="13" font-weight="bold">c (90° gegenüber)</text>
+            </svg>
+
+            <div class="w-full space-y-2.5">
+              <select id="pyth-mode" onchange="solvePythagoras()" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold text-slate-900 outline-none">
+                <option value="c">Hypotenuse c gesucht (a und b gegeben)</option>
+                <option value="a">Kathete a gesucht (c und b gegeben)</option>
+              </select>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label id="pyth-lbl-1" class="block text-xs font-bold text-pink-600 mb-1">Kathete a (cm)</label>
+                  <input type="number" step="any" id="pyth-in-1" value="6" oninput="solvePythagoras()" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2 text-slate-900 font-bold outline-none" />
+                </div>
+                <div>
+                  <label id="pyth-lbl-2" class="block text-xs font-bold text-orange-600 mb-1">Kathete b (cm)</label>
+                  <input type="number" step="any" id="pyth-in-2" value="8" oninput="solvePythagoras()" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2 text-slate-900 font-bold outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="pyth-result" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm text-slate-800"></div>
+        </div>
+      </div>
+
+      <!-- Tool 3: Interaktiver Funktionsplotter y = m*x + b -->
+      <div class="bbr-card p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row gap-6 items-center">
+          <div class="w-full lg:w-5/12 space-y-4">
+            <span class="bbr-bg-gradient text-white font-black text-xs uppercase px-3 py-1 rounded-full">Tool 3 • Lineare Funktionen</span>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900">Funktions-Plotter: <span class="bbr-text-gradient">y = m · x + b</span></h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Bewege die Regler und beobachte, wie die Steigung <strong>m</strong> die Gerade kippt und <strong>b</strong> sie auf der y-Achse verschiebt.
+            </p>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1.5">
+                  <span class="text-pink-600">Steigung m:</span>
+                  <span id="val-m" class="text-slate-900 font-black">1.5</span>
+                </div>
+                <input type="range" id="slider-m" min="-4" max="4" step="0.5" value="1.5" oninput="drawFunctionGraph()" class="w-full bbr-slider" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1.5">
+                  <span class="text-indigo-600">y-Achsenabschnitt b:</span>
+                  <span id="val-b" class="text-slate-900 font-black">1</span>
+                </div>
+                <input type="range" id="slider-b" min="-5" max="5" step="0.5" value="1" oninput="drawFunctionGraph()" class="w-full bbr-slider" />
+              </div>
+            </div>
+
+            <div id="func-info-box" class="bg-indigo-50/70 p-4 rounded-2xl border border-indigo-200 text-sm space-y-1 text-slate-800"></div>
+          </div>
+
+          <div class="w-full lg:w-7/12 flex justify-center">
+            <div class="w-full max-w-[440px] aspect-square bg-slate-950 rounded-2xl border border-slate-800 p-3 shadow-lg">
+              <canvas id="func-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUS 5: 3D-KARTEIKARTEN (ACTIVE RECALL)                              -->
+    <!-- ===================================================================== -->
+    <section id="view-flashcards" class="hidden space-y-6">
+      <div class="bbr-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="bbr-bg-gradient text-white font-black text-xs uppercase px-3 py-1 rounded-full">Active Recall Flashcards</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">3D-Karteikarten für morgen</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Versuche erst die Antwort im Kopf zu nennen, bevor du auf die Karte tippst!</p>
+          </div>
+          <div class="text-sm font-bold bg-slate-100 border border-slate-200 px-4 py-2.5 rounded-xl text-slate-800">
+            Karte <span id="fc-index" class="text-indigo-700 font-black">1</span> von <span id="fc-total">12</span> • Gemeistert: <span id="fc-mastered" class="text-pink-600 font-black">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div id="flashcard" onclick="flipFlashcard()" class="flip-card perspective-1000 h-72 sm:h-80 cursor-pointer select-none">
+          <div class="flip-card-inner">
+            <!-- Vorderseite -->
+            <div class="flip-card-front bbr-bg-gradient-diag p-1.5 shadow-xl">
+              <div class="w-full h-full bg-white rounded-[1.35rem] p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                <span id="fc-category" class="bbr-bg-gradient text-white font-black text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                  Kategorie
+                </span>
+                <h3 id="fc-front-text" class="text-xl sm:text-3xl font-black text-slate-900 leading-snug">
+                  Frage
+                </h3>
+                <span class="mt-6 text-xs font-bold text-slate-400">
+                  🔄 Tippen zum Umdrehen
+                </span>
+              </div>
+            </div>
+
+            <!-- Rückseite -->
+            <div class="flip-card-back bbr-bg-gradient p-1.5 shadow-xl">
+              <div class="w-full h-full bg-slate-900 rounded-[1.35rem] p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-lime-300 mb-3">
+                  Antwort &amp; Formel
+                </span>
+                <p id="fc-back-text" class="text-lg sm:text-2xl font-extrabold text-white leading-relaxed">
+                  Antwort
+                </p>
+                <p id="fc-hint-text" class="mt-3 text-xs sm:text-sm text-amber-300 font-medium">
+                  Merksatz
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+          <button type="button" onclick="prevFlashcard()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold rounded-2xl px-4 py-3 text-sm cursor-pointer">
+            ← Zurück
+          </button>
+          <button type="button" onclick="markFlashcard(false)" class="bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 font-bold rounded-2xl px-5 py-3 text-sm cursor-pointer">
+            🔁 Nochmal üben
+          </button>
+          <button type="button" onclick="markFlashcard(true)" class="bbr-btn rounded-2xl px-6 py-3 text-sm cursor-pointer">
+            ✅ Kann ich sicher!
+          </button>
+          <button type="button" onclick="nextFlashcard()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold rounded-2xl px-4 py-3 text-sm cursor-pointer">
+            Weiter →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUS 6: LERN-WISSENSCHAFT (WARUM DIESE APP SO EFFEKTIV IST)          -->
+    <!-- ===================================================================== -->
+    <section id="view-science" class="hidden space-y-6">
+      <div class="bbr-bg-gradient rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <span class="bg-slate-950/75 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+          Kognitionspsychologie &amp; Lernforschung
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-3">Warum du mit dieser App in kurzer Zeit maximal viel behältst</h2>
+        <p class="text-sm sm:text-base font-medium text-white/95 mt-2 max-w-3xl leading-relaxed">
+          Große Metastudien der Lernforschung (u. a. Prof. John Dunlosky, Roediger &amp; Karpicke, Bjork) zeigen, dass passives Lesen oder Markieren kaum wirkt – während diese 4 Methoden den Lernerfolg vervielfachen:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bbr-card p-6">
+          <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center text-2xl font-black mb-3">1</div>
+          <h3 class="text-lg font-black text-slate-900 mb-1.5">Active Recall (Aktives Abrufen)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Dein Gehirn verknüpft Formeln nur dann fest, wenn es sie aktiv aus dem Gedächtnis abrufen muss. Deshalb startest du im Smart-Trainer und bei den Karteikarten immer mit einer eigenen Antwort, bevor die Lösung erscheint.
+          </p>
+        </div>
+
+        <div class="bbr-card p-6">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center text-2xl font-black mb-3">2</div>
+          <h3 class="text-lg font-black text-slate-900 mb-1.5">Interleaving (Verschachteltes Lernen)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            In der BBR-Prüfung steht nicht über jeder Aufgabe „Jetzt Pythagoras benutzen!“. Im <strong>Smart-Mix</strong> wechseln sich Prozentrechnung, Funktionen und Geometrie ab – so trainierst du genau das Erkennen der richtigen Formel.
+          </p>
+        </div>
+
+        <div class="bbr-card p-6">
+          <div class="w-12 h-12 rounded-2xl bg-lime-100 text-lime-800 flex items-center justify-center text-2xl font-black mb-3">3</div>
+          <h3 class="text-lg font-black text-slate-900 mb-1.5">Adaptives Spaced Repetition</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Aufgaben, die du schon sicher beherrschst, kosten keine unnötige Zeit. Aufgaben, bei denen du unsicher warst, schiebt der Algorithmus automatisch <strong>nach 2 Aufgaben erneut</strong> ein, bis der Lösungsweg sitzt.
+          </p>
+        </div>
+
+        <div class="bbr-card p-6">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl font-black mb-3">4</div>
+          <h3 class="text-lg font-black text-slate-900 mb-1.5">Transfer-Training (Pflichtteil vs. Teil 2)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Wer zu Hause alles mit dem Taschenrechner tippt, verliert im Pflichtteil wertvolle Punkte. Durch die strikte Trennung zwischen <strong>Schmierblatt-Pflichtteil</strong> und <strong>Teil 2 mit TR</strong> bist du morgen auf beide Teile vorbereitet.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center pt-2">
+        <button type="button" onclick="selectMode('trainer')" class="bbr-btn rounded-2xl px-7 py-3.5 text-sm sm:text-base cursor-pointer">
+          🚀 Jetzt direkt im Smart-Trainer anwenden
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. PERSISTENTER STATE (LOCALSTORAGE) & KONFIGURATION
+    // =========================================================================
+    const STORAGE_KEY = 'mathe_bbr_master_trainer_2026_v1';
+
+    const stationsConfig = [
+      { id: 'prozent', num: 1, title: 'Prozent- & Zinsrechnung', icon: '💰', goal: 4, offsetClass: 'translate-x-0' },
+      { id: 'funktionen', num: 2, title: 'Lineare Funktionen (y = mx + b)', icon: '📈', goal: 4, offsetClass: 'translate-x-7 sm:translate-x-12' },
+      { id: 'geometrie', num: 3, title: 'Geometrie & Satz des Pythagoras', icon: '📐', goal: 4, offsetClass: '-translate-x-7 sm:-translate-x-12' },
+      { id: 'stochastik', num: 4, title: 'Wahrscheinlichkeit & Daten', icon: '🎲', goal: 4, offsetClass: 'translate-x-8 sm:translate-x-14' },
+      { id: 'terme', num: 5, title: 'Terme & Gleichungen', icon: '✖️', goal: 4, offsetClass: '-translate-x-6 sm:-translate-x-10' },
+      { id: 'sprint', num: 6, title: 'BBR-Abschluss-Sprint', icon: '🏆', goal: 5, offsetClass: 'translate-x-0' }
+    ];
+
+    const modesMeta = [
+      { id: 'trainer', icon: '🎯', shortTitle: 'BBR Smart-Trainer', title: '🎯 Smart-Trainer (Lernpfad & Aufgaben)', desc: 'Wissenschaftlicher Active-Recall + Interleaving Trainer mit Schmierblatt & TR.' },
+      { id: 'spickzettel', icon: '📋', shortTitle: 'BBR-Spickzettel', title: '📋 BBR-Spickzettel (15 Kernformeln)', desc: 'Alle Formeln für morgen mit Suche, Erklärungen & Abhak-Status.' },
+      { id: 'werkstatt', icon: '📝', shortTitle: 'Blatt & Rechner', title: '📝 Kariertes Schmierblatt & Taschenrechner', desc: 'Freies Mathe-Heft zum Zeichnen/Tippen + wissenschaftlicher BBR-TR.' },
+      { id: 'rechner', icon: '📐', shortTitle: 'Plotter & Tools', title: '📐 Interaktive Rechner & Funktionsplotter', desc: 'Live-Plotter für y = m·x + b, Pythagoras-Skizze und Prozent-Löser.' },
+      { id: 'flashcards', icon: '🗂️', shortTitle: '3D-Karteikarten', title: '🗂️ 3D-Karteikarten (Active Recall)', desc: 'Flip-Karten mit „Kann ich“ / „Nochmal üben“ Sortierung.' },
+      { id: 'science', icon: '🧠', shortTitle: 'Lern-Wissenschaft', title: '🧠 Lern-Wissenschaft (Warum das wirkt)', desc: 'Kurze Erklärung von Active Recall, Interleaving & Spaced Repetition.' }
+    ];
+
+    let appState = {
+      activeMode: 'trainer',
+      strategy: 'smart', // 'smart' (Interleaving) | 'topic' (Gezielter Themen-Pfad)
+      selectedStationId: 'prozent',
+      xp: 0,
+      streak: 0,
+      stationSolved: {
+        prozent: 0,
+        funktionen: 0,
+        geometrie: 0,
+        stochastik: 0,
+        terme: 0,
+        sprint: 0
+      },
+      checkedFormulas: [],
+      masteredCards: [],
+      pathVisible: true
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            stationSolved: { ...appState.stationSolved, ...(parsed.stationSolved || {}) }
+          };
+        }
+      } catch (e) {
+        // Fallback auf Default-State
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignorieren falls Storage voll/gesperrt
+      }
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        activeMode: 'trainer',
+        strategy: 'smart',
+        selectedStationId: 'prozent',
+        xp: 0,
+        streak: 0,
+        stationSolved: { prozent: 0, funktionen: 0, geometrie: 0, stochastik: 0, terme: 0, sprint: 0 },
+        checkedFormulas: [],
+        masteredCards: [],
+        pathVisible: true
+      };
+      srQueue = [];
+      saveState();
+      closeModeModal();
+      syncAllUI();
+      generateNewQuestion();
+    }
+
+    // =========================================================================
+    // 2. DUOLINGO TOP-BAR & POP-UP MODUS-FENSTER (MODAL)
+    // =========================================================================
+    function calculateOverallReadiness() {
+      // 60% aus den 6 Stationen (25 Aufgaben), 25% aus den 15 Formeln, 15% aus den 12 Karteikarten
+      const totalStationGoal = stationsConfig.reduce((acc, s) => acc + s.goal, 0);
+      const stationDone = stationsConfig.reduce((acc, s) => acc + Math.min(appState.stationSolved[s.id] || 0, s.goal), 0);
+      const stationRatio = stationDone / totalStationGoal;
+
+      const formulaRatio = Math.min(appState.checkedFormulas.length, 15) / 15;
+      const cardRatio = Math.min(appState.masteredCards.length, 12) / 12;
+
+      return Math.min(100, Math.round((stationRatio * 0.60 + formulaRatio * 0.25 + cardRatio * 0.15) * 100));
+    }
+
+    function getModeProgressBadge(modeId) {
+      if (modeId === 'trainer') {
+        const total = stationsConfig.reduce((a, s) => a + s.goal, 0);
+        const done = stationsConfig.reduce((a, s) => a + Math.min(appState.stationSolved[s.id] || 0, s.goal), 0);
+        return `${done}/${total} Etappen`;
+      }
+      if (modeId === 'spickzettel') {
+        return `${appState.checkedFormulas.length}/15 Formeln`;
+      }
+      if (modeId === 'flashcards') {
+        return `${appState.masteredCards.length}/12 Karten`;
+      }
+      if (modeId === 'werkstatt') return 'Frei verfügbar';
+      if (modeId === 'rechner') return '3 Live-Tools';
+      return 'Dunlosky-Guide';
+    }
+
+    function updateTopBarUI() {
+      const pct = calculateOverallReadiness();
+      document.getElementById('top-ready-percent').textContent = `${pct}% bereit`;
+      document.getElementById('top-ready-bar').style.width = `${pct}%`;
+
+      document.getElementById('top-xp').textContent = appState.xp;
+      document.getElementById('top-streak').textContent = appState.streak;
+      const level = Math.floor(appState.xp / 60) + 1;
+      document.getElementById('top-level').textContent = level;
+
+      // Aktuelles Lernthema im Select synchron halten
+      const topicSelect = document.getElementById('top-topic-select');
+      if (topicSelect) {
+        if (appState.strategy === 'smart') {
+          topicSelect.value = 'smart';
+        } else {
+          topicSelect.value = appState.selectedStationId || 'prozent';
+        }
+      }
+
+      // Aktiven Modus im Button anzeigen
+      const modeObj = modesMeta.find(m => m.id === appState.activeMode) || modesMeta[0];
+      document.getElementById('top-mode-icon').textContent = modeObj.icon;
+      document.getElementById('top-mode-label').textContent = modeObj.shortTitle;
+    }
+
+    function handleTopTopicChange(val) {
+      if (appState.activeMode !== 'trainer') {
+        selectMode('trainer');
+      }
+      if (val === 'smart') {
+        setLearningStrategy('smart');
+      } else {
+        selectStation(val);
+      }
+    }
+
+    function openModeModal() {
+      const modal = document.getElementById('mode-modal');
+      const grid = document.getElementById('mode-modal-grid');
+
+      grid.innerHTML = modesMeta.map(m => {
+        const isActive = appState.activeMode === m.id;
+        const badgeText = getModeProgressBadge(m.id);
+        return `
+          <button
+            type="button"
+            onclick="selectMode('${m.id}')"
+            class="text-left p-4 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between ${
+              isActive
+                ? 'border-pink-500 bg-pink-50/60 shadow-md'
+                : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'
+            }"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                  isActive ? 'bbr-bg-gradient text-white' : 'bg-slate-100 text-slate-700'
+                }">
+                  ${badgeText}
+                </span>
+                ${isActive ? '<span class="text-xs font-black text-pink-600">✓ Aktiv</span>' : ''}
+              </div>
+              <h3 class="text-base font-black text-slate-900 mb-1">${m.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${m.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModeModal() {
+      const modal = document.getElementById('mode-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModeModal();
+    });
+
+    function selectMode(modeId) {
+      appState.activeMode = modeId;
+      saveState();
+      closeModeModal();
+
+      const allViews = ['trainer', 'spickzettel', 'werkstatt', 'rechner', 'flashcards', 'science'];
+      allViews.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== modeId);
+      });
+
+      updateTopBarUI();
+
+      if (modeId === 'trainer' && scratchpads['quiz']) {
+        setTimeout(() => scratchpads['quiz'].resizeCanvas(), 30);
+      }
+      if (modeId === 'werkstatt' && scratchpads['free']) {
+        setTimeout(() => scratchpads['free'].resizeCanvas(), 30);
+      }
+      if (modeId === 'rechner') {
+        setTimeout(() => {
+          drawFunctionGraph();
+          solvePythagoras();
+        }, 30);
+      }
+      if (modeId === 'spickzettel') {
+        renderCheatsheet();
+      }
+      if (modeId === 'flashcards') {
+        renderFlashcard();
+      }
+    }
+
+    // =========================================================================
+    // 3. DUOLINGO S-KURVEN-LERNPFAD & INTERLEAVING / SPACED REPETITION
+    // =========================================================================
+    let srQueue = []; // { topicKey, dueIn }
+
+    function setLearningStrategy(strategy) {
+      appState.strategy = strategy;
+      saveState();
+      updateStrategyUI();
+      generateNewQuestion();
+    }
+
+    function updateStrategyUI() {
+      const btnSmart = document.getElementById('btn-strategy-smart');
+      const btnTopic = document.getElementById('btn-strategy-topic');
+      const statusText = document.getElementById('strategy-status-text');
+
+      if (appState.strategy === 'smart') {
+        btnSmart.className = 'bbr-btn text-xs sm:text-sm px-3.5 py-2.5 rounded-xl cursor-pointer text-left sm:text-center';
+        btnTopic.className = 'text-slate-200 hover:bg-white/10 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer text-left sm:text-center';
+        statusText.textContent = '✨ Smart-Mix aktiv: Alle BBR-Themen wechseln sich prüfungsnah ab.';
+      } else {
+        btnTopic.className = 'bbr-btn text-xs sm:text-sm px-3.5 py-2.5 rounded-xl cursor-pointer text-left sm:text-center';
+        btnSmart.className = 'text-slate-200 hover:bg-white/10 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer text-left sm:text-center';
+        const st = stationsConfig.find(s => s.id === appState.selectedStationId) || stationsConfig[0];
+        statusText.textContent = `🎯 Themen-Fokus: Station ${st.num} (${st.title})`;
+      }
+
+      const srBadge = document.getElementById('sr-queue-badge');
+      if (srQueue.length > 0) {
+        srBadge.classList.remove('hidden');
+        srBadge.textContent = `🔁 Wiederholungs-Schleife aktiv: ${srQueue.length} Aufgabe${srQueue.length > 1 ? 'n' : ''} vorgemerkt`;
+      } else {
+        srBadge.classList.add('hidden');
+      }
+    }
+
+    function togglePathDrawer() {
+      appState.pathVisible = !appState.pathVisible;
+      saveState();
+      const card = document.getElementById('duolingo-path-card');
+      card.classList.toggle('hidden', !appState.pathVisible);
+    }
+
+    function selectStation(stationId) {
+      appState.selectedStationId = stationId;
+      appState.strategy = 'topic';
+      saveState();
+      renderLearningPath();
+      updateStrategyUI();
+      updateTopBarUI();
+      generateNewQuestion();
+
+      const arena = document.getElementById('task-arena-card');
+      if (arena) arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function continueNextBestStation() {
+      const nextSt = stationsConfig.find(s => (appState.stationSolved[s.id] || 0) < s.goal) || stationsConfig[5];
+      selectStation(nextSt.id);
+    }
+
+    function renderLearningPath() {
+      const container = document.getElementById('s-curve-path');
+      if (!container) return;
+
+      const card = document.getElementById('duolingo-path-card');
+      if (card) card.classList.toggle('hidden', !appState.pathVisible);
+
+      container.innerHTML = stationsConfig.map((st, idx) => {
+        const solved = appState.stationSolved[st.id] || 0;
+        const isDone = solved >= st.goal;
+        const isSelected = appState.selectedStationId === st.id;
+        const pct = Math.min(100, Math.round((solved / st.goal) * 100));
+
+        let nodeClasses = 'bg-white text-slate-800 border-2 border-slate-200';
+        if (isDone) {
+          nodeClasses = 'duo-node-done text-white';
+        } else if (isSelected) {
+          nodeClasses = 'duo-node-active text-white';
+        }
+
+        return `
+          <div class="flex flex-col items-center ${st.offsetClass} transition-transform">
+            <div class="relative flex items-center gap-3.5 sm:gap-4">
+              <!-- Runder Duolingo-Etappen-Button -->
+              <div class="relative">
+                ${isSelected && !isDone ? '<div class="absolute -inset-2 rounded-full bbr-bg-gradient pulse-ring pointer-events-none"></div>' : ''}
+                <button
+                  type="button"
+                  onclick="selectStation('${st.id}')"
+                  aria-label="Station ${st.num}: ${st.title}"
+                  class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full duo-node ${nodeClasses} flex flex-col items-center justify-center cursor-pointer"
+                >
+                  <span class="text-2xl sm:text-3xl">${isDone ? '👑' : st.icon}</span>
+                  <span class="text-[10px] font-black mt-0.5">${Math.min(solved, st.goal)}/${st.goal}</span>
+                </button>
+              </div>
+
+              <!-- Stations-Info-Kapsel daneben -->
+              <button
+                type="button"
+                onclick="selectStation('${st.id}')"
+                class="text-left bg-slate-50 hover:bg-indigo-50/70 border ${isSelected ? 'border-pink-400 ring-2 ring-pink-200' : 'border-slate-200'} rounded-2xl px-3.5 py-2.5 shadow-sm transition cursor-pointer max-w-[215px] sm:max-w-[270px]"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-black uppercase tracking-wider ${isDone ? 'text-emerald-600' : 'text-indigo-600'}">
+                    Station ${st.num} ${isDone ? '• Gemeistert' : ''}
+                  </span>
+                  <span class="text-[11px] font-extrabold text-slate-500">${pct}%</span>
+                </div>
+                <div class="text-xs sm:text-sm font-black text-slate-900 leading-snug mt-0.5">${st.title}</div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1.5">
+                  <div class="h-full ${isDone ? 'bg-emerald-500' : 'bbr-bg-gradient'} rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+                </div>
+              </button>
+            </div>
+
+            ${idx < stationsConfig.length - 1 ? '<div class="h-4 w-1 border-r-2 border-dashed border-slate-300 mt-2"></div>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. SPICKZETTEL-DATEN & ABHAK-FUNKTION (ALLE 15 BBR-KERNFORMELN)
+    // =========================================================================
+    const cheatsheetItems = [
+      { id: 'f1', topic: 'prozent', title: 'Grundformel Prozentrechnung', formula: 'W = G · (p / 100)', desc: 'W = Prozentwert, G = Grundwert (100%), p = Prozentsatz. Umstellen: G = (W / p) · 100 und p = (W / G) · 100.' },
+      { id: 'f2', topic: 'prozent', title: 'Vermehrter & verminderter Grundwert', formula: 'G_neu = G · (1 ± p/100)', desc: 'Beispiel +19% MwSt.: G · 1,19. Beispiel −20% Rabatt: G · 0,80. Achtung: Ein Preis nach Rabatt ist NICHT 100%!' },
+      { id: 'f3', topic: 'prozent', title: 'Jahreszinsen & Tageszinsen', formula: 'Z = K · (p/100) · (t/360)', desc: 'K = Kapital, p = Zinssatz, t = Tage. Ein Bankjahr hat immer 360 Tage (1 Monat = 30 Tage).' },
+      { id: 'f4', topic: 'funktionen', title: 'Lineare Funktionsgleichung', formula: 'y = m · x + b', desc: 'm ist die Steigung (wie steil die Gerade steigt/fällt), b ist der y-Achsenabschnitt S_y(0 | b).' },
+      { id: 'f5', topic: 'funktionen', title: 'Steigung m aus zwei Punkten', formula: 'm = (y₂ − y₁) / (x₂ − x₁)', desc: 'Differenz der y-Werte geteilt durch Differenz der x-Werte. Positive Steigung = bergauf, negative = bergab.' },
+      { id: 'f6', topic: 'funktionen', title: 'Nullstelle berechnen', formula: '0 = m · x + b  ⇒  x = −b / m', desc: 'Schnittpunkt mit der x-Achse: Immer y = 0 setzen und nach x auflösen!' },
+      { id: 'f7', topic: 'geometrie', title: 'Satz des Pythagoras', formula: 'a² + b² = c²', desc: 'Gilt nur in rechtwinkligen Dreiecken! c ist immer die längste Seite gegenüber vom 90°-Winkel (Hypotenuse).' },
+      { id: 'f8', topic: 'geometrie', title: 'Kreis: Umfang & Flächeninhalt', formula: 'U = 2 · π · r   |   A = π · r²', desc: 'r = Radius (halber Durchmesser: r = d / 2). π ≈ 3,14.' },
+      { id: 'f9', topic: 'geometrie', title: 'Dreieck & Trapez Fläche', formula: 'A_Dreieck = (g · h) / 2', desc: 'Grundseite g mal zugehörige Höhe h geteilt durch 2. Trapez: A = ((a + c) / 2) · h.' },
+      { id: 'f10', topic: 'geometrie', title: 'Volumen: Quader, Prisma & Zylinder', formula: 'V = G · h_K', desc: 'Grundfläche G mal Körperhöhe h_K. Beim Zylinder ist G = π · r², also V = π · r² · h_K.' },
+      { id: 'f11', topic: 'geometrie', title: 'Oberfläche von Körpern', formula: 'O = 2 · G + M', desc: 'Zweimal die Grundfläche plus Mantelfläche M (beim Zylinder: M = 2 · π · r · h_K).' },
+      { id: 'f12', topic: 'stochastik', title: 'Laplace-Wahrscheinlichkeit', formula: 'P(E) = günstige / mögliche', desc: 'Anzahl der gesuchten Ergebnisse geteilt durch alle möglichen Ergebnisse. Liegt immer zwischen 0 und 1 (0%–100%).' },
+      { id: 'f13', topic: 'stochastik', title: 'Baumdiagramm: 1. & 2. Pfadregel', formula: 'Entlang: · (Mal) | Verschiedene: + (Plus)', desc: '1. Pfadregel: Wahrscheinlichkeiten entlang eines Astes multiplizieren. 2. Pfadregel: Passende Pfade addieren.' },
+      { id: 'f14', topic: 'stochastik', title: 'Mittelwert & Median (Zentralwert)', formula: 'x̄ = Summe / Anzahl', desc: 'Mittelwert = Durchschnitt. Median = Zahl genau in der Mitte, nachdem alle Werte der Größe nach sortiert wurden!' },
+      { id: 'f15', topic: 'terme', title: 'Äquivalenzumformung & Klammern', formula: 'a · (b + c) = a·b + a·c', desc: 'Auf beiden Seiten der Gleichung immer dasselbe rechnen. Bei Minus vor der Klammer drehen sich alle Vorzeichen um!' }
+    ];
+
+    let activeTopicFilter = 'alle';
+
+    function setTopicFilter(topic) {
+      activeTopicFilter = topic;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        if (btn.dataset.topic === topic) {
+          btn.className = 'filter-chip bbr-btn text-xs py-2 px-3 rounded-xl cursor-pointer';
+        } else {
+          btn.className = 'filter-chip bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold py-2 px-3 rounded-xl cursor-pointer';
+        }
+      });
+      renderCheatsheet();
+    }
+
+    function toggleCheckFormula(id) {
+      const idx = appState.checkedFormulas.indexOf(id);
+      if (idx >= 0) {
+        appState.checkedFormulas.splice(idx, 1);
+      } else {
+        appState.checkedFormulas.push(id);
+      }
+      saveState();
+      updateTopBarUI();
+      renderCheatsheet();
+    }
+
+    function renderCheatsheet() {
+      const countEl = document.getElementById('sheet-checked-count');
+      if (countEl) countEl.textContent = appState.checkedFormulas.length;
+
+      const query = (document.getElementById('formula-search')?.value || '').toLowerCase().trim();
+      const grid = document.getElementById('cheatsheet-grid');
+      if (!grid) return;
+
+      const topicLabels = {
+        prozent: 'Prozent & Zins',
+        funktionen: 'Lineare Funktionen',
+        geometrie: 'Geometrie & Körper',
+        stochastik: 'Wahrscheinlichkeit',
+        terme: 'Terme & Gleichungen'
+      };
+
+      const filtered = cheatsheetItems.filter(item => {
+        const matchesTopic = activeTopicFilter === 'alle' || item.topic === activeTopicFilter;
+        const matchesSearch = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.formula.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query);
+        return matchesTopic && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 font-semibold">Keine Formel gefunden. Probiere einen anderen Suchbegriff!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isDone = appState.checkedFormulas.includes(item.id);
+        return `
+          <article class="bbr-card p-5 flex flex-col justify-between ${isDone ? 'border-emerald-300 bg-emerald-50/20' : ''}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  ${topicLabels[item.topic]}
+                </span>
+                <button
+                  type="button"
+                  onclick="toggleCheckFormula('${item.id}')"
+                  class="text-xs font-extrabold px-3 py-1 rounded-full transition cursor-pointer ${
+                    isDone
+                      ? 'bg-emerald-500 text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-700 hover:bg-pink-50 hover:text-pink-700 border border-slate-200'
+                  }"
+                >
+                  ${isDone ? '✓ Gelernt!' : 'Abhaken'}
+                </button>
+              </div>
+              <h3 class="text-base sm:text-lg font-black text-slate-900 mb-2">${item.title}</h3>
+              <div class="bg-slate-900 rounded-xl py-2.5 px-3.5 font-mono text-sm sm:text-base font-black text-lime-300 mb-2.5">
+                ${item.formula}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. AUFGABENGENERATOR, COACH-FEEDBACK & FUNFACTS
+    // =========================================================================
+    let currentQuestion = null;
+    let questionCounter = 0;
+    let questionAnswered = false;
+    let usedFunfactIndices = new Set();
+
+    const mathFunfacts = [
+      'Wenn du ein Blatt Papier nur 42-mal in der Mitte falten könntest, wäre der Stapel so hoch, dass er bis zum Mond (ca. 384.400 km) reicht!',
+      'In einer Schulklasse mit nur 23 Personen liegt die Wahrscheinlichkeit schon bei über 50 %, dass zwei Leute am exakt selben Tag Geburtstag haben (Geburtstagsparadoxon).',
+      'Warum heißt die Pizza eigentlich Pizza? Ein Zylinder mit Radius „z“ und Höhe „a“ hat genau das Volumen V = Pi · z · z · a!',
+      'Warum hat eine Stunde 60 Minuten und ein Kreis 360 Grad? Weil die Babylonier im 60er-System rechneten – 60 lässt sich nämlich durch 2, 3, 4, 5, 6, 10, 12, 15, 20 und 30 glatt teilen!',
+      'Rechne mal im Taschenrechner 111.111.111 × 111.111.111 – das Ergebnis ist das perfekte Zahlen-Palindrom 12.345.678.987.654.321!',
+      'Die Zahl Null (0) wurde in Europa erst im 12. Jahrhundert richtig eingeführt. Davor hatten die Römer gar kein eigenes Zahlzeichen für die Null!',
+      'Ein klassischer Fußball besteht aus 12 regelmäßigen Fünfecken und 20 regelmäßigen Sechsecken – einem sogenannten abgestumpften Ikosaeder.',
+      'Die Summe aller Zahlen von 1 bis 100 ergibt genau 5.050. Der 9-jährige Carl Friedrich Gauß löste das in Sekunden durch 50 Paare à 101 (1+100, 2+99 usw.).',
+      'Die Kreiszahl π (Pi) hat unendlich viele Nachkommastellen, die sich niemals wiederholen – irgendwo in Pi steckt also auch dein genaues Geburtsdatum!',
+      'Schon 1.000 Jahre vor Pythagoras nutzten ägyptische Baumeister Seile mit Knoten im Abstand 3, 4 und 5, um exakte 90°-Winkel abzustecken!'
+    ];
+
+    const praiseMessages = [
+      { title: 'Volltreffer! Du rockst die BBR morgen! 🚀', msg: 'Genau so holst du dir in der Prüfung sicher die Punkte. Dein Lösungsweg sitzt!' },
+      { title: 'BBR-Profi-Modus aktiviert! ⚡', msg: 'Richtig stark gerechnet! Wenn du morgen so ruhig und sauber arbeitest, kann nichts schiefgehen.' },
+      { title: 'Boom! Punktlandung! 🎯', msg: 'Dein Gehirn läuft gerade auf Höchstleistung. Weiter so – jeder Treffer macht dich morgen noch sicherer!' },
+      { title: 'Mega! Ganz ohne Stolperfalle gelöst! 🏆', msg: 'Du hast genau auf die wichtigen Details geachtet. Das gibt richtig Selbstvertrauen für morgen!' }
+    ];
+
+    const encourageMessages = [
+      { title: 'Kein Stress – genau dafür üben wir heute! 💪', msg: 'Dieser Aufgabentyp wird in 2 Aufgaben noch einmal wiederholt, damit er morgen garantiert sitzt!' },
+      { title: 'Fast! Schau dir kurz den Trick an 👀', msg: 'In Mathe geht es oft nur um einen kleinen Zwischenschritt. Wir holen uns diese Aufgabe gleich nochmal zur Festigung!' },
+      { title: 'Kopf hoch, BBR-Champion! 🌟', msg: 'Niemand muss alles sofort wissen. Wer sich jetzt den Merksatz merkt, punktet morgen genau bei so einer Aufgabe!' },
+      { title: 'Guter Versuch! Jetzt hast du den Durchblick 💡', msg: 'Prüfungsaufgaben haben oft typische Fallen – jetzt kennst du diese hier in- und auswendig!' }
+    ];
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function getNextFunfact() {
+      if (usedFunfactIndices.size >= mathFunfacts.length) usedFunfactIndices.clear();
+      let idx = randInt(0, mathFunfacts.length - 1);
+      while (usedFunfactIndices.has(idx)) idx = (idx + 1) % mathFunfacts.length;
+      usedFunfactIndices.add(idx);
+      return mathFunfacts[idx];
+    }
+
+    const generators = {
+      prozent: [
+        () => {
+          const g = pick([120, 160, 200, 240, 300, 400, 500, 80]);
+          const p = pick([10, 20, 25, 50]);
+          const w = (g * p) / 100;
+          return {
+            topicKey: 'prozent',
+            topic: 'Prozent- & Zinsrechnung',
+            allowCalc: false,
+            text: `Eine Jacke kostet regulär ${g} €. Im Schlussverkauf gibt es ${p}% Rabatt. Wie viel Euro sparst du?`,
+            unit: '€',
+            answer: w,
+            preHint: `Rechne zuerst 10% von ${g} € aus (einfach durch 10 teilen) oder nutze den Bruch für ${p}%.`,
+            examTip: `Lies genau, ob nach dem Rabatt selbst (Prozentwert W) oder nach dem neuen Preis gefragt ist! Hier war nur die Ersparnis W gesucht.`,
+            steps: [
+              `Pflichtteil ohne Taschenrechner: ${p}% entspricht dem Bruch ${p === 50 ? '1/2' : p === 25 ? '1/4' : p === 20 ? '1/5' : '1/10'}.`,
+              `Formel: W = G · (p / 100) = ${g} · (${p} / 100)`,
+              `Rechnung: W = ${w} €.`
+            ]
+          };
+        },
+        () => {
+          const g = pick([80, 120, 150, 200, 250, 300]);
+          const p = pick([10, 20, 25]);
+          const neu = g * (1 - p / 100);
+          return {
+            topicKey: 'prozent',
+            topic: 'Prozent- & Zinsrechnung',
+            allowCalc: false,
+            text: `Ein Fahrrad kostet ${g} €. Der Preis wird um ${p}% gesenkt. Wie viel kostet das Fahrrad jetzt?`,
+            unit: '€',
+            answer: neu,
+            preHint: `Berechne erst ${p}% von ${g} € und ziehe diesen Betrag danach vom alten Preis (${g} €) ab.`,
+            examTip: `Bei „um ${p}% gesenkt“ musst du am Ende immer Minus rechnen (100% − ${p}% = ${100 - p}%).`,
+            steps: [
+              `${p}% von ${g} € sind ${(g * p) / 100} €.`,
+              `Vom alten Preis abziehen: ${g} € − ${(g * p) / 100} €`,
+              `Neuer Preis: ${neu} €.`
+            ]
+          };
+        },
+        () => {
+          const netto = pick([149, 235, 380, 425, 640, 89.5]);
+          const brutto = +(netto * 1.19).toFixed(2);
+          return {
+            topicKey: 'prozent',
+            topic: 'Prozentrechnung (MwSt.)',
+            allowCalc: true,
+            text: `Ein Smartphone kostet netto ${String(netto).replace('.', ',')} €. Berechne den Bruttopreis inklusive 19% Mehrwertsteuer (auf 2 Nachkommastellen runden).`,
+            unit: '€',
+            answer: brutto,
+            preHint: `Inklusive 19% bedeutet 100% + 19% = 119% = 1,19. Multipliziere den Nettopreis im Taschenrechner mit 1,19.`,
+            examTip: `Netto ist immer 100%, Brutto ist 119%! Wenn Brutto gegeben wäre, müsstest du durch 1,19 teilen.`,
+            steps: [
+              `Vermehrter Grundwert: Brutto = Netto · 1,19`,
+              `Mit Taschenrechner: ${netto} · 1,19 = ${(netto * 1.19).toFixed(4)}`,
+              `Gerundet auf Cent: ${String(brutto).replace('.', ',')} €.`
+            ]
+          };
+        },
+        () => {
+          const k = pick([1250, 1800, 2400, 3500, 4800]);
+          const p = pick([2.5, 3.2, 4.5, 3.8]);
+          const t = pick([45, 72, 90, 120, 150]);
+          const z = +(k * (p / 100) * (t / 360)).toFixed(2);
+          return {
+            topicKey: 'prozent',
+            topic: 'Tageszinsen',
+            allowCalc: true,
+            text: `Ein Kapital von ${k} € wird für ${t} Tage zu einem Zinssatz von ${String(p).replace('.', ',')}% angelegt. Wie hoch sind die Zinsen Z (auf 2 Nachkommastellen runden)?`,
+            unit: '€',
+            answer: z,
+            preHint: `Nutze die Tageszins-Formel Z = K · (p / 100) · (t / 360). Ein Bankjahr hat immer 360 Tage!`,
+            examTip: `Vergiss bei Tageszinsen niemals den Zeitfaktor (t / 360) am Ende der Formel!`,
+            steps: [
+              `Tageszins-Formel: Z = K · (p / 100) · (t / 360)`,
+              `Einsetzen: Z = ${k} · (${p} / 100) · (${t} / 360)`,
+              `Ergebnis mit TR: ${String(z).replace('.', ',')} €.`
+            ]
+          };
+        }
+      ],
+
+      funktionen: [
+        () => {
+          const m = pick([-3, -2, 2, 3, 4, 5]);
+          const b = pick([-4, -2, 1, 3, 5, 6]);
+          const x = pick([2, 3, 4, 5]);
+          const y = m * x + b;
+          const sign = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+          return {
+            topicKey: 'funktionen',
+            topic: 'Lineare Funktionen',
+            allowCalc: false,
+            text: `Gegeben ist die lineare Funktion y = ${m}x ${sign}. Berechne den y-Wert für x = ${x}.`,
+            unit: '',
+            answer: y,
+            preHint: `Ersetze das x in der Gleichung durch ${x} und rechne Punktrechnung vor Strichrechnung!`,
+            examTip: `Punkt- vor Strichrechnung beachten! Erst m · x multiplizieren und erst am Ende + b oder − b rechnen.`,
+            steps: [
+              `Setze x = ${x} in die Funktionsgleichung ein.`,
+              `y = ${m} · ${x} ${sign}`,
+              `y = ${m * x} ${sign} = ${y}.`
+            ]
+          };
+        },
+        () => {
+          const m = pick([2, 3, 4, 5]);
+          const x0 = pick([-4, -3, -2, 2, 3, 4, 5]);
+          const b = -m * x0;
+          const sign = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+          return {
+            topicKey: 'funktionen',
+            topic: 'Lineare Funktionen',
+            allowCalc: false,
+            text: `Berechne die Nullstelle (x-Wert für y = 0) der Funktion y = ${m}x ${sign}.`,
+            unit: '',
+            answer: x0,
+            preHint: `Schreibe auf dein Schmierblatt: 0 = ${m}x ${sign} und stelle die Gleichung nach x um.`,
+            examTip: `Nullstelle heißt immer y = 0 setzen! Viele verwechseln das mit x = 0 (das wäre der y-Achsenabschnitt).`,
+            steps: [
+              `Für die Nullstelle setzt man y = 0:   0 = ${m}x ${sign}`,
+              `Bringe ${b} auf die andere Seite:   ${-b} = ${m}x`,
+              `Teile durch ${m}:   x = ${-b} / ${m} = ${x0}.`
+            ]
+          };
+        },
+        () => {
+          const m = pick([-2, 2, 3, 4]);
+          const x1 = 1;
+          const y1 = pick([1, 2, 3]);
+          const x2 = 4;
+          const y2 = y1 + m * (x2 - x1);
+          return {
+            topicKey: 'funktionen',
+            topic: 'Lineare Funktionen',
+            allowCalc: false,
+            text: `Eine Gerade verläuft durch die Punkte P(${x1} | ${y1}) und Q(${x2} | ${y2}). Berechne die Steigung m.`,
+            unit: '',
+            answer: m,
+            preHint: `Ziehe oben die beiden y-Werte voneinander ab (${y2} − ${y1}) und teile durch (${x2} − ${x1}).`,
+            examTip: `Immer y-Unterschied DURCH x-Unterschied teilen (Δy / Δx) – niemals andersherum!`,
+            steps: [
+              `Steigungsformel: m = (y₂ − y₁) / (x₂ − x₁)`,
+              `Einsetzen: m = (${y2} − ${y1}) / (${x2} − ${x1}) = ${y2 - y1} / ${x2 - x1}`,
+              `Ergebnis: m = ${m}.`
+            ]
+          };
+        },
+        () => {
+          const m = pick([-4, -2, 3, 5]);
+          const b = pick([-7, -3, 4, 8]);
+          const sign = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+          return {
+            topicKey: 'funktionen',
+            topic: 'Lineare Funktionen',
+            allowCalc: false,
+            type: 'mc',
+            text: `Wo schneidet der Graph der Funktion y = ${m}x ${sign} die y-Achse?`,
+            preHint: `Auf der y-Achse ist die erste Koordinate (x) immer 0.`,
+            examTip: `In y = m·x + b ist b direkt der y-Achsenabschnitt! Als Punkt geschrieben steht die 0 immer vorne: S_y(0 | b).`,
+            options: [
+              `Im Punkt S_y(0 | ${b})`,
+              `Im Punkt S_y(0 | ${m})`,
+              `Im Punkt S_y(${b} | 0)`,
+              `Im Punkt S_y(${m} | ${b})`
+            ],
+            answerIndex: 0,
+            steps: [
+              `In der Form y = m·x + b gibt b immer den y-Achsenabschnitt an.`,
+              `Auf der y-Achse ist x = 0. Setzt man x = 0 ein, erhält man y = ${b}.`,
+              `Richtiger Schnittpunkt: S_y(0 | ${b}).`
+            ]
+          };
+        }
+      ],
+
+      geometrie: [
+        () => {
+          const a = pick([4.5, 5.2, 6.4, 7.5, 8.3]);
+          const b = pick([3.8, 6.1, 7.2, 9.4, 11.2]);
+          const c = +Math.sqrt(a * a + b * b).toFixed(2);
+          return {
+            topicKey: 'geometrie',
+            topic: 'Satz des Pythagoras',
+            allowCalc: true,
+            text: `In einem rechtwinkligen Dreieck sind die Katheten a = ${String(a).replace('.', ',')} cm und b = ${String(b).replace('.', ',')} cm lang. Berechne die Hypotenuse c (auf 2 Nachkommastellen runden).`,
+            unit: 'cm',
+            answer: c,
+            preHint: `Quadriere erst a und b, addiere beide Ergebnisse und ziehe am Schluss mit der √-Taste die Wurzel!`,
+            examTip: `Vergiss am Ende niemals das Wurzelziehen! Ohne √ erhältst du c² statt c.`,
+            steps: [
+              `Formel: c = √(a² + b²)`,
+              `Einsetzen: c = √(${a}² + ${b}²) = √(${+(a*a).toFixed(2)} + ${+(b*b).toFixed(2)})`,
+              `Wurzel mit TR ziehen: c ≈ ${String(c).replace('.', ',')} cm.`
+            ]
+          };
+        },
+        () => {
+          const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13]];
+          const [a, b, c] = pick(triples);
+          return {
+            topicKey: 'geometrie',
+            topic: 'Satz des Pythagoras',
+            allowCalc: false,
+            text: `Eine ${c} m lange Leiter lehnt an einer Hauswand. Unten steht sie ${b} m von der Wand entfernt. Wie hoch reicht die Leiter an der Wand hinauf?`,
+            unit: 'm',
+            answer: a,
+            preHint: `Die schräge Leiter (${c} m) ist die längste Seite c! Deshalb musst du hier c² − b² rechnen.`,
+            examTip: `Bei Textaufgaben mit Leiter, Rampe oder Diagonale ist die schräge Strecke immer die Hypotenuse c!`,
+            steps: [
+              `Im Kopf: a² = c² − b² = ${c}² − ${b}² = ${c*c} − ${b*b} = ${a*a}`,
+              `Wurzel ziehen: a = √${a*a} = ${a} m.`
+            ]
+          };
+        },
+        () => {
+          const a = pick([4, 5, 6, 8, 10]);
+          const b = pick([3, 4, 5, 6]);
+          const c = pick([2, 3, 4, 5]);
+          const v = a * b * c;
+          return {
+            topicKey: 'geometrie',
+            topic: 'Geometrie (Körper)',
+            allowCalc: false,
+            text: `Ein quaderförmiger Karton ist ${a} cm lang, ${b} cm breit und ${c} cm hoch. Berechne sein Volumen V.`,
+            unit: 'cm³',
+            answer: v,
+            preHint: `Multipliziere alle drei Kantenlängen miteinander: Länge · Breite · Höhe.`,
+            examTip: `Achte darauf, dass alle 3 Längen dieselbe Einheit haben (z. B. alle in cm → Ergebnis in cm³).`,
+            steps: [
+              `Volumenformel für den Quader: V = a · b · c`,
+              `Rechnung: V = ${a} · ${b} · ${c} = ${v} cm³.`
+            ]
+          };
+        },
+        () => {
+          const r = pick([3, 4, 5, 6, 7]);
+          const h = pick([8, 10, 12, 15]);
+          const v = +(Math.PI * r * r * h).toFixed(2);
+          return {
+            topicKey: 'geometrie',
+            topic: 'Zylinder-Volumen',
+            allowCalc: true,
+            text: `Eine zylinderförmige Dose hat den Radius r = ${r} cm und die Höhe h = ${h} cm. Berechne das Volumen V mit π (auf 2 Nachkommastellen runden).`,
+            unit: 'cm³',
+            answer: v,
+            preHint: `Grundfläche eines Zylinders ist ein Kreis (π · r²). Multipliziere das noch mit der Höhe h = ${h}.`,
+            examTip: `Prüfe immer, ob der Radius r oder der Durchmesser d gegeben ist! Wenn d gegeben ist, erst durch 2 teilen.`,
+            steps: [
+              `Formel: V = π · r² · h`,
+              `Einsetzen: V = π · ${r}² · ${h} = π · ${r*r} · ${h}`,
+              `Mit Taschenrechner: V ≈ ${String(v).replace('.', ',')} cm³.`
+            ]
+          };
+        }
+      ],
+
+      stochastik: [
+        () => {
+          const combos = [
+            { r: 3, b: 7, t: 10, p: 30 },
+            { r: 1, b: 3, t: 4, p: 25 },
+            { r: 2, b: 3, t: 5, p: 40 },
+            { r: 6, b: 14, t: 20, p: 30 },
+            { r: 9, b: 11, t: 20, p: 45 }
+          ];
+          const c = pick(combos);
+          return {
+            topicKey: 'stochastik',
+            topic: 'Wahrscheinlichkeit',
+            allowCalc: false,
+            text: `In einem Beutel liegen ${c.r} rote und ${c.b} blaue Kugeln. Du ziehst blind eine Kugel. Wie groß ist die Wahrscheinlichkeit (in %), eine rote Kugel zu ziehen?`,
+            unit: '%',
+            answer: c.p,
+            preHint: `Zähle zuerst alle Kugeln zusammen (${c.r} + ${c.b} = ${c.t})! Das kommt unten in den Nenner.`,
+            examTip: `Häufigster Fehler: Nicht durch die Gesamtzahl aller Kugeln teilen, sondern nur rote durch blaue!`,
+            steps: [
+              `Gesamtzahl der Kugeln: ${c.r} + ${c.b} = ${c.t} Kugeln.`,
+              `Bruch auf Hundertstel erweitern: ${c.r} / ${c.t} = ${c.p} / 100`,
+              `Ergebnis: ${c.p}%.`
+            ]
+          };
+        },
+        () => {
+          const base = pick([10, 12, 14, 16, 20]);
+          const arr = [base - 4, base - 2, base + 2, base + 4];
+          return {
+            topicKey: 'stochastik',
+            topic: 'Statistik & Daten',
+            allowCalc: false,
+            text: `Berechne den Mittelwert (Durchschnitt) der folgenden vier Messwerte: ${arr.join(', ')}.`,
+            unit: '',
+            answer: base,
+            preHint: `Zähle alle vier Zahlen zusammen und teile die Summe danach durch 4.`,
+            examTip: `Beim Mittelwert musst du die Zahlen NICHT sortieren – beim Median hingegen unbedingt!`,
+            steps: [
+              `Alle Werte addieren: ${arr.join(' + ')} = ${base * 4}`,
+              `Durch die Anzahl der Werte (4) teilen: ${base * 4} : 4 = ${base}.`
+            ]
+          };
+        },
+        () => {
+          const sorted = [3, 5, 8, 12, 19];
+          const shuffled = [12, 3, 19, 5, 8];
+          return {
+            topicKey: 'stochastik',
+            topic: 'Statistik & Daten',
+            allowCalc: false,
+            text: `Bestimme den Median (Zentralwert) der Datenreihe: ${shuffled.join(', ')}.`,
+            unit: '',
+            answer: 8,
+            preHint: `Schreibe die 5 Zahlen auf deinem Schmierblatt zuerst von klein nach groß auf und nimm dann die mittlere!`,
+            examTip: `Falle Nr. 1 beim Median: Einfach die mittlere Zahl aus der unsortierten Liste ablesen! Immer erst der Größe nach ordnen.`,
+            steps: [
+              `Schritt 1: Zahlen unbedingt der Größe nach sortieren → ${sorted.join(', ')}.`,
+              `Schritt 2: Den Wert genau in der Mitte ablesen → Median = 8.`
+            ]
+          };
+        },
+        () => {
+          const vals = [1.45, 1.52, 1.61, 1.48, 1.54, 1.64];
+          const avg = +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2);
+          return {
+            topicKey: 'stochastik',
+            topic: 'Statistik (Mittelwert)',
+            allowCalc: true,
+            text: `Sechs Weitsprung-Versuche ergaben folgende Weiten (in m): ${vals.map(v => String(v).replace('.', ',')).join('; ')}. Berechne den Durchschnitt (auf 2 Nachkommastellen runden).`,
+            unit: 'm',
+            answer: avg,
+            preHint: `Tippe erst alle 6 Zahlen mit + in den Taschenrechner ein, drücke „=“ und teile das Ergebnis dann durch 6.`,
+            examTip: `Drücke erst „=“ nach der Summe, bevor du durch 6 teilst – sonst teilt der Rechner nur die letzte Zahl durch 6!`,
+            steps: [
+              `Summe aller 6 Werte mit TR: ${vals.reduce((a, b) => a + b, 0).toFixed(2)} m`,
+              `Durch 6 teilen: ${vals.reduce((a, b) => a + b, 0).toFixed(2)} : 6 = ${String(avg).replace('.', ',')} m.`
+            ]
+          };
+        }
+      ],
+
+      terme: [
+        () => {
+          const a = pick([2, 3, 4, 5, 6]);
+          const x = pick([2, 3, 4, 5, 6, 7]);
+          const b = pick([3, 4, 5, 7, 8, 9]);
+          const c = a * x + b;
+          return {
+            topicKey: 'terme',
+            topic: 'Terme & Gleichungen',
+            allowCalc: false,
+            text: `Löse die Gleichung auf deinem Schmierblatt nach x auf:   ${a}x + ${b} = ${c}`,
+            unit: '',
+            answer: x,
+            preHint: `Bringe zuerst + ${b} mit „− ${b}“ auf die rechte Seite und teile danach durch ${a}.`,
+            examTip: `Mach am Ende immer kurz die Probe im Kopf: Setze dein x ein und prüfe, ob links wirklich ${c} herauskommt!`,
+            steps: [
+              `Gleichung: ${a}x + ${b} = ${c}   | − ${b}`,
+              `${a}x = ${c - b}   | : ${a}`,
+              `x = ${x}.`
+            ]
+          };
+        },
+        () => {
+          const x = pick([2, 3, 4, 5, 6]);
+          const rightA = pick([2, 3]);
+          const leftA = rightA + pick([2, 3]);
+          const b = pick([4, 6, 8, 10]);
+          const rightB = (leftA - rightA) * x + b;
+          return {
+            topicKey: 'terme',
+            topic: 'Terme & Gleichungen',
+            allowCalc: false,
+            text: `Bestimme x:   ${leftA}x + ${b} = ${rightA}x + ${rightB}`,
+            unit: '',
+            answer: x,
+            preHint: `Sortiere: Alle x-Terme nach links (− ${rightA}x) und alle reinen Zahlen nach rechts (− ${b}).`,
+            examTip: `Immer zuerst alle x auf eine Seite sammeln und alle Zahlen ohne x auf die andere Seite bringen.`,
+            steps: [
+              `Alle x nach links bringen (| − ${rightA}x):   ${leftA - rightA}x + ${b} = ${rightB}`,
+              `Zahlen nach rechts bringen (| − ${b}):   ${leftA - rightA}x = ${rightB - b}`,
+              `Durch ${leftA - rightA} teilen:   x = ${x}.`
+            ]
+          };
+        },
+        () => {
+          const a = pick([3, 4, 5]);
+          const b = pick([2, 3, 4]);
+          return {
+            topicKey: 'terme',
+            topic: 'Terme & Gleichungen',
+            allowCalc: false,
+            type: 'mc',
+            text: `Löse die Klammer korrekt auf:   ${a} · (2x − ${b})`,
+            preHint: `Die Zahl ${a} vor der Klammer muss mit BEIDEN Teilen in der Klammer malgenommen werden (auch mit − ${b}!).`,
+            examTip: `Klassiker-Falle: Den zweiten Teil in der Klammer vergessen! Immer Bögen vom Faktor vor der Klammer zu jedem Term zeichnen.`,
+            options: [
+              `${2*a}x − ${a*b}`,
+              `${2*a}x − ${b}`,
+              `${2*a}x + ${a*b}`,
+              `${a+2}x − ${a+b}`
+            ],
+            answerIndex: 0,
+            steps: [
+              `Multipliziere jeden Term in der Klammer mit ${a}:`,
+              `${a} · 2x = ${2*a}x   und   ${a} · (−${b}) = −${a*b}`,
+              `Ergebnis: ${2*a}x − ${a*b}.`
+            ]
+          };
+        }
+      ]
+    };
+
+    function generateNewQuestion() {
+      const selectedCalcFilter = document.getElementById('quiz-calc-filter').value;
+
+      // Spaced Repetition Countdown herunterzählen
+      let isRepeatQuestion = false;
+      let targetTopicKey = null;
+
+      if (srQueue.length > 0) {
+        srQueue.forEach(item => { item.dueIn -= 1; });
+        const dueIdx = srQueue.findIndex(item => item.dueIn <= 0);
+        if (dueIdx !== -1) {
+          const dueItem = srQueue.splice(dueIdx, 1)[0];
+          targetTopicKey = dueItem.topicKey;
+          isRepeatQuestion = true;
+        }
+      }
+
+      if (!targetTopicKey) {
+        if (appState.strategy === 'smart' || appState.selectedStationId === 'sprint') {
+          targetTopicKey = pick(Object.keys(generators));
+        } else {
+          targetTopicKey = appState.selectedStationId;
+        }
+      }
+
+      let pool = generators[targetTopicKey] || Object.values(generators).flat();
+      let candidates = pool.map(fn => fn());
+
+      if (selectedCalcFilter === 'no-calc') {
+        candidates = candidates.filter(q => !q.allowCalc);
+      } else if (selectedCalcFilter === 'with-calc') {
+        candidates = candidates.filter(q => q.allowCalc);
+      }
+      if (candidates.length === 0) {
+        candidates = Object.values(generators).flat().map(fn => fn()).filter(q =>
+          selectedCalcFilter === 'no-calc' ? !q.allowCalc : q.allowCalc
+        );
+      }
+
+      currentQuestion = pick(candidates);
+      currentQuestion.isRepeat = isRepeatQuestion;
+      questionCounter++;
+      questionAnswered = false;
+
+      document.getElementById('q-badge').textContent = currentQuestion.topic;
+      document.getElementById('q-number').textContent = `Aufgabe #${questionCounter}`;
+      document.getElementById('q-text').textContent = currentQuestion.text;
+
+      const repBadge = document.getElementById('q-repeat-badge');
+      repBadge.classList.toggle('hidden', !isRepeatQuestion);
+
+      // Taschenrechner-Status im Prüfungs-Arbeitsplatz umschalten
+      const calcBadge = document.getElementById('q-calc-badge');
+      const activeBox = document.getElementById('quiz-calc-active-box');
+      const lockedBox = document.getElementById('quiz-calc-locked-box');
+
+      if (currentQuestion.allowCalc) {
+        calcBadge.className = 'text-xs font-extrabold px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+        calcBadge.textContent = '🖩 Teil 2: Mit Taschenrechner';
+        activeBox.classList.remove('hidden');
+        lockedBox.classList.add('hidden');
+      } else {
+        calcBadge.className = 'text-xs font-extrabold px-3.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300';
+        calcBadge.textContent = '🚫 Pflichtteil: Ohne Taschenrechner';
+        activeBox.classList.add('hidden');
+        lockedBox.classList.remove('hidden');
+      }
+
+      const autoClear = document.getElementById('auto-clear-sheet');
+      if (autoClear && autoClear.checked && scratchpads['quiz']) {
+        scratchpads['quiz'].clearAll();
+      }
+
+      document.getElementById('q-prehint-box').classList.add('hidden');
+      document.getElementById('q-coach-panel').classList.add('hidden');
+      document.getElementById('btn-check-answer').disabled = false;
+      document.getElementById('btn-check-answer').classList.remove('opacity-50');
+      document.getElementById('btn-skip-solution').disabled = false;
+      document.getElementById('btn-skip-solution').classList.remove('opacity-50');
+
+      const inputArea = document.getElementById('q-input-area');
+      if (currentQuestion.type === 'mc') {
+        inputArea.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${currentQuestion.options.map((opt, idx) => `
+              <label class="flex items-center gap-3 bg-slate-50 hover:bg-indigo-50/60 border-2 border-slate-200 hover:border-indigo-300 rounded-2xl p-4 cursor-pointer transition">
+                <input type="radio" name="mc-choice" value="${idx}" class="w-4 h-4 accent-pink-500" />
+                <span class="font-extrabold text-slate-900 text-sm sm:text-base">${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        inputArea.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 max-w-md">
+            <div class="relative flex-1">
+              <input
+                type="text"
+                inputmode="decimal"
+                id="q-user-input"
+                onkeydown="if(event.key==='Enter') checkAnswer()"
+                placeholder="Deine Lösung eingeben..."
+                class="w-full bg-slate-50 border-2 border-slate-300 focus:border-pink-500 rounded-2xl py-3.5 px-4 text-lg font-black text-slate-900 outline-none"
+              />
+            </div>
+            ${currentQuestion.unit ? `<span class="bg-indigo-100 text-indigo-900 font-black px-4 py-3.5 rounded-2xl text-center border border-indigo-200">${currentQuestion.unit}</span>` : ''}
+          </div>
+        `;
+        setTimeout(() => {
+          const inp = document.getElementById('q-user-input');
+          if (inp) inp.focus();
+        }, 50);
+      }
+
+      updateStrategyUI();
+      updateTopBarUI();
+    }
+
+    function showPreHint() {
+      if (!currentQuestion) return;
+      document.getElementById('q-prehint-text').textContent = currentQuestion.preHint;
+      document.getElementById('q-prehint-box').classList.remove('hidden');
+    }
+
+    function transferCalcToAnswer() {
+      const inp = document.getElementById('q-user-input');
+      const calcInstance = calculators['quiz'];
+      if (!inp || !calcInstance) return;
+      const val = calcInstance.getLastResult();
+      if (val !== null) {
+        inp.value = String(val).replace('.', ',');
+        inp.focus();
+      }
+    }
+
+    function scheduleSpacedRepetition(topicKey) {
+      // Nach 2 Aufgaben erneut vorlegen, falls noch nicht in Warteschlange
+      if (!srQueue.some(item => item.topicKey === topicKey)) {
+        srQueue.push({ topicKey, dueIn: 2 });
+      }
+    }
+
+    function renderCoachFeedback(status) {
+      const panel = document.getElementById('q-coach-panel');
+      const banner = document.getElementById('q-coach-banner');
+      const avatar = document.getElementById('q-coach-avatar');
+      const titleEl = document.getElementById('q-coach-title');
+      const xpPill = document.getElementById('q-coach-xp-pill');
+      const msgEl = document.getElementById('q-coach-msg');
+
+      const rightText = currentQuestion.type === 'mc'
+        ? currentQuestion.options[currentQuestion.answerIndex]
+        : `${String(currentQuestion.answer).replace('.', ',')} ${currentQuestion.unit}`.trim();
+
+      if (status === 'correct') {
+        const praise = pick(praiseMessages);
+        const streakBonus = appState.streak >= 3 ? 5 : 0;
+        const earnedXp = 15 + streakBonus;
+        appState.xp += earnedXp;
+
+        // Fortschritt in der jeweiligen Station & ggf. im Sprint hochzählen
+        const tKey = currentQuestion.topicKey;
+        if (appState.stationSolved[tKey] !== undefined) {
+          appState.stationSolved[tKey] += 1;
+        }
+        if (appState.selectedStationId === 'sprint' || appState.strategy === 'smart') {
+          appState.stationSolved.sprint = (appState.stationSolved.sprint || 0) + 1;
+        }
+
+        banner.className = 'p-4 sm:p-5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 flex items-start gap-3.5';
+        avatar.className = 'w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl shrink-0 shadow-sm';
+        avatar.textContent = appState.streak >= 3 ? '🔥' : '🎉';
+        titleEl.textContent = praise.title;
+        titleEl.className = 'text-base sm:text-lg font-black text-emerald-900';
+        xpPill.className = 'text-xs font-black px-3 py-1 rounded-full bbr-bg-gradient text-white';
+        xpPill.textContent = streakBonus > 0 ? `+15 XP (+5 XP Serie-Bonus!)` : `+15 XP`;
+        msgEl.textContent = praise.msg;
+      } else {
+        const enc = pick(encourageMessages);
+        scheduleSpacedRepetition(currentQuestion.topicKey);
+
+        banner.className = 'p-4 sm:p-5 rounded-2xl border-2 border-pink-300 bg-gradient-to-r from-orange-50 to-pink-50 text-slate-900 flex items-start gap-3.5';
+        avatar.className = 'w-12 h-12 rounded-2xl bbr-bg-gradient text-white flex items-center justify-center text-2xl shrink-0 shadow-sm';
+        avatar.textContent = '🦉';
+        titleEl.textContent = enc.title;
+        titleEl.className = 'text-base sm:text-lg font-black text-pink-700';
+        xpPill.className = 'text-xs font-black px-3 py-1 rounded-full bg-amber-200 text-amber-950';
+        xpPill.textContent = '🔁 Wiederholung geplant';
+        msgEl.innerHTML = `${enc.msg} <span class="block mt-1.5 text-slate-900 font-extrabold">Richtige Lösung: <span class="text-emerald-700 underline">${rightText}</span></span>`;
+      }
+
+      document.getElementById('q-solution-steps').innerHTML = currentQuestion.steps
+        .map((s, i) => `<p><strong class="text-pink-600">Schritt ${i + 1}:</strong> ${s}</p>`)
+        .join('');
+      document.getElementById('q-exam-tip').textContent = currentQuestion.examTip;
+      document.getElementById('q-funfact').textContent = getNextFunfact();
+
+      panel.classList.remove('hidden');
+      saveState();
+      renderLearningPath();
+      updateStrategyUI();
+      updateTopBarUI();
+    }
+
+    function checkAnswer() {
+      if (!currentQuestion || questionAnswered) return;
+      const preBox = document.getElementById('q-prehint-box');
+      const preText = document.getElementById('q-prehint-text');
+      let isCorrect = false;
+
+      if (currentQuestion.type === 'mc') {
+        const chosen = document.querySelector('input[name="mc-choice"]:checked');
+        if (!chosen) {
+          preText.textContent = 'Bitte wähle zuerst eine der vier Antwortmöglichkeiten aus (oder klicke auf „Lösung & Tipp zeigen“).';
+          preBox.classList.remove('hidden');
+          return;
+        }
+        isCorrect = parseInt(chosen.value, 10) === currentQuestion.answerIndex;
+      } else {
+        const raw = (document.getElementById('q-user-input').value || '').trim().replace(',', '.');
+        if (raw === '' || isNaN(Number(raw))) {
+          preText.textContent = 'Gib erst deine Zahl ein (Komma oder Punkt erlaubt) – oder klicke auf „Lösung & Tipp zeigen“.';
+          preBox.classList.remove('hidden');
+          return;
+        }
+        const userVal = parseFloat(raw);
+        isCorrect = Math.abs(userVal - currentQuestion.answer) <= 0.05;
+      }
+
+      questionAnswered = true;
+      document.getElementById('btn-check-answer').disabled = true;
+      document.getElementById('btn-check-answer').classList.add('opacity-50');
+      document.getElementById('btn-skip-solution').disabled = true;
+      document.getElementById('btn-skip-solution').classList.add('opacity-50');
+
+      if (isCorrect) {
+        appState.streak += 1;
+        renderCoachFeedback('correct');
+      } else {
+        appState.streak = 0;
+        renderCoachFeedback('wrong');
+      }
+    }
+
+    function revealSolutionAndCoach() {
+      if (!currentQuestion || questionAnswered) return;
+      questionAnswered = true;
+      appState.streak = 0;
+      document.getElementById('btn-check-answer').disabled = true;
+      document.getElementById('btn-check-answer').classList.add('opacity-50');
+      document.getElementById('btn-skip-solution').disabled = true;
+      document.getElementById('btn-skip-solution').classList.add('opacity-50');
+      renderCoachFeedback('skipped');
+    }
+
+    // =========================================================================
+    // 6. KARIERTES SCHMIERBLATT (ZEICHNEN + TIPPEN) & WISSENSCHAFTLICHER TR
+    // =========================================================================
+    const scratchpads = {};
+    const calculators = {};
+
+    function createScratchpad(mountId, key) {
+      const container = document.getElementById(mountId);
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 p-2 rounded-xl border border-slate-200">
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="${key}-mode-draw" class="bbr-btn text-xs px-3 py-1.5 rounded-lg cursor-pointer">✏️ Stift</button>
+              <button type="button" id="${key}-mode-type" class="bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">⌨️ Tippen</button>
+              <button type="button" id="${key}-mode-erase" class="bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">🧽 Radierer</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-color="#0f172a" class="${key}-color-btn w-6 h-6 rounded-full bg-slate-900 border-2 border-white ring-2 ring-slate-400 shadow cursor-pointer" title="Schwarz"></button>
+              <button type="button" data-color="#ff2a9d" class="${key}-color-btn w-6 h-6 rounded-full bg-[#ff2a9d] border border-white cursor-pointer" title="Neon-Pink"></button>
+              <button type="button" data-color="#5b3df5" class="${key}-color-btn w-6 h-6 rounded-full bg-[#5b3df5] border border-white cursor-pointer" title="Violett"></button>
+              <button type="button" id="${key}-clear-btn" class="ml-1.5 bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 text-xs font-bold px-2.5 py-1 rounded-lg cursor-pointer">
+                Leeren 🗑️
+              </button>
+            </div>
+          </div>
+
+          <div id="${key}-paper-box" class="relative w-full h-72 sm:h-80 math-grid-paper rounded-2xl border-2 border-slate-300 overflow-hidden shadow-inner">
+            <div class="absolute top-0 bottom-0 left-9 w-[1.5px] bg-rose-400/60 pointer-events-none z-10"></div>
+            <textarea
+              id="${key}-textarea"
+              placeholder="Schreibe oder zeichne hier deine Nebenrechnung (z. B. 3x + 5 = 17  | -5)..."
+              class="absolute inset-0 w-full h-full pl-12 pr-3 py-2.5 math-grid-textarea text-sm sm:text-base font-semibold outline-none pointer-events-none z-10"
+            ></textarea>
+            <canvas id="${key}-canvas" class="absolute inset-0 w-full h-full touch-none cursor-crosshair z-20"></canvas>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById(`${key}-canvas`);
+      const textarea = document.getElementById(`${key}-textarea`);
+      const paperBox = document.getElementById(`${key}-paper-box`);
+      const ctx = canvas.getContext('2d');
+
+      let mode = 'draw';
+      let strokeColor = '#0f172a';
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function resizeCanvas() {
+        const rect = paperBox.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const temp = document.createElement('canvas');
+        temp.width = canvas.width;
+        temp.height = canvas.height;
+        if (temp.width > 0 && temp.height > 0) temp.getContext('2d').drawImage(canvas, 0, 0);
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (temp.width > 0 && temp.height > 0) ctx.drawImage(temp, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(e) {
+        if (mode === 'type') return;
+        isDrawing = true;
+        const pos = getCoords(e);
+        lastX = pos.x;
+        lastY = pos.y;
+      }
+
+      function draw(e) {
+        if (!isDrawing || mode === 'type') return;
+        if (e.cancelable) e.preventDefault();
+        const pos = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pos.x, pos.y);
+        if (mode === 'erase') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = 2.6;
+        }
+        ctx.stroke();
+        lastX = pos.x;
+        lastY = pos.y;
+      }
+
+      function endDraw() { isDrawing = false; }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', draw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+
+      const btnDraw = document.getElementById(`${key}-mode-draw`);
+      const btnType = document.getElementById(`${key}-mode-type`);
+      const btnErase = document.getElementById(`${key}-mode-erase`);
+
+      function setMode(newMode) {
+        mode = newMode;
+        [btnDraw, btnType, btnErase].forEach(b => {
+          b.className = 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer';
+        });
+        if (mode === 'draw') {
+          btnDraw.className = 'bbr-btn text-xs px-3 py-1.5 rounded-lg cursor-pointer';
+          canvas.style.pointerEvents = 'auto';
+          textarea.style.pointerEvents = 'none';
+        } else if (mode === 'type') {
+          btnType.className = 'bbr-btn text-xs px-3 py-1.5 rounded-lg cursor-pointer';
+          canvas.style.pointerEvents = 'none';
+          textarea.style.pointerEvents = 'auto';
+          textarea.focus();
+        } else if (mode === 'erase') {
+          btnErase.className = 'bbr-btn text-xs px-3 py-1.5 rounded-lg cursor-pointer';
+          canvas.style.pointerEvents = 'auto';
+          textarea.style.pointerEvents = 'none';
+        }
+      }
+
+      btnDraw.addEventListener('click', () => setMode('draw'));
+      btnType.addEventListener('click', () => setMode('type'));
+      btnErase.addEventListener('click', () => setMode('erase'));
+
+      document.querySelectorAll(`.${key}-color-btn`).forEach(btn => {
+        btn.addEventListener('click', () => {
+          strokeColor = btn.dataset.color;
+          setMode('draw');
+          document.querySelectorAll(`.${key}-color-btn`).forEach(b => b.classList.remove('ring-2', 'ring-slate-400'));
+          btn.classList.add('ring-2', 'ring-slate-400');
+        });
+      });
+
+      function clearAll() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        textarea.value = '';
+      }
+
+      document.getElementById(`${key}-clear-btn`).addEventListener('click', clearAll);
+      scratchpads[key] = { clearAll, resizeCanvas };
+    }
+
+    function createCalculator(mountId, key) {
+      const container = document.getElementById(mountId);
+      if (!container) return;
+
+      let expr = '';
+      let lastResult = null;
+
+      container.innerHTML = `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-lg select-none">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 mb-3 text-right">
+            <div id="${key}-calc-history" class="text-xs text-slate-400 h-4 overflow-hidden font-mono">Bereit</div>
+            <div id="${key}-calc-display" class="text-2xl font-black text-white font-mono tracking-tight overflow-x-auto mt-0.5">0</div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-sm font-extrabold">
+            <button type="button" data-act="ac" class="bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 py-2.5 rounded-xl cursor-pointer">AC</button>
+            <button type="button" data-act="del" class="bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 py-2.5 rounded-xl cursor-pointer">DEL</button>
+            <button type="button" data-val="(" class="bg-white/10 hover:bg-white/20 text-slate-200 py-2.5 rounded-xl cursor-pointer">(</button>
+            <button type="button" data-val=")" class="bg-white/10 hover:bg-white/20 text-slate-200 py-2.5 rounded-xl cursor-pointer">)</button>
+
+            <button type="button" data-val="√(" class="bg-violet-500/25 hover:bg-violet-500/40 text-violet-200 py-2.5 rounded-xl cursor-pointer">√</button>
+            <button type="button" data-val="²" class="bg-violet-500/25 hover:bg-violet-500/40 text-violet-200 py-2.5 rounded-xl cursor-pointer">x²</button>
+            <button type="button" data-val="π" class="bg-violet-500/25 hover:bg-violet-500/40 text-violet-200 py-2.5 rounded-xl cursor-pointer">π</button>
+            <button type="button" data-val="÷" class="bg-pink-500/25 hover:bg-pink-500/40 text-pink-200 py-2.5 rounded-xl cursor-pointer">÷</button>
+
+            <button type="button" data-val="7" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">7</button>
+            <button type="button" data-val="8" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">8</button>
+            <button type="button" data-val="9" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">9</button>
+            <button type="button" data-val="×" class="bg-pink-500/25 hover:bg-pink-500/40 text-pink-200 py-2.5 rounded-xl cursor-pointer">×</button>
+
+            <button type="button" data-val="4" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">4</button>
+            <button type="button" data-val="5" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">5</button>
+            <button type="button" data-val="6" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">6</button>
+            <button type="button" data-val="-" class="bg-pink-500/25 hover:bg-pink-500/40 text-pink-200 py-2.5 rounded-xl cursor-pointer">−</button>
+
+            <button type="button" data-val="1" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">1</button>
+            <button type="button" data-val="2" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">2</button>
+            <button type="button" data-val="3" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">3</button>
+            <button type="button" data-val="+" class="bg-pink-500/25 hover:bg-pink-500/40 text-pink-200 py-2.5 rounded-xl cursor-pointer">+</button>
+
+            <button type="button" data-val="0" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">0</button>
+            <button type="button" data-val="," class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 rounded-xl cursor-pointer">,</button>
+            <button type="button" data-val="%" class="bg-white/10 hover:bg-white/20 text-lime-300 py-2.5 rounded-xl cursor-pointer">%</button>
+            <button type="button" data-act="eq" class="bbr-btn py-2.5 rounded-xl cursor-pointer text-base">=</button>
+          </div>
+        </div>
+      `;
+
+      const displayEl = document.getElementById(`${key}-calc-display`);
+      const historyEl = document.getElementById(`${key}-calc-history`);
+
+      function updateDisplay() {
+        displayEl.textContent = expr === '' ? '0' : expr;
+      }
+
+      function evaluateExpression() {
+        if (!expr) return;
+        try {
+          let parsed = expr
+            .replace(/,/g, '.')
+            .replace(/×/g, '*')
+            .replace(/÷/g, '/')
+            .replace(/π/g, 'Math.PI')
+            .replace(/√\(/g, 'Math.sqrt(')
+            .replace(/(\d+(?:\.\d+)?|\))²/g, 'Math.pow($1,2)')
+            .replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+
+          const openCount = (parsed.match(/\(/g) || []).length;
+          const closeCount = (parsed.match(/\)/g) || []).length;
+          if (openCount > closeCount) parsed += ')'.repeat(openCount - closeCount);
+
+          if (!/^[0-9+\-*/().,\sMathPIsqrtpow]+$/.test(parsed)) throw new Error('Syntax');
+
+          const rawResult = Function(`"use strict"; return (${parsed});`)();
+          if (typeof rawResult !== 'number' || !isFinite(rawResult)) throw new Error('Math');
+
+          const rounded = Math.round(rawResult * 1000000) / 1000000;
+          lastResult = rounded;
+          historyEl.textContent = `${expr} =`;
+          expr = String(rounded).replace('.', ',');
+          updateDisplay();
+        } catch (err) {
+          historyEl.textContent = 'Syntax-Fehler';
+          expr = '';
+          displayEl.textContent = 'Fehler';
+        }
+      }
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.val;
+          const act = btn.dataset.act;
+          if (act === 'ac') {
+            expr = '';
+            lastResult = null;
+            historyEl.textContent = 'Bereit';
+            updateDisplay();
+          } else if (act === 'del') {
+            expr = expr.endsWith('√(') ? expr.slice(0, -2) : expr.slice(0, -1);
+            updateDisplay();
+          } else if (act === 'eq') {
+            evaluateExpression();
+          } else if (val) {
+            expr += val;
+            updateDisplay();
+          }
+        });
+      });
+
+      calculators[key] = {
+        getLastResult: () => {
+          if (lastResult !== null) return lastResult;
+          const num = parseFloat(expr.replace(',', '.'));
+          return isNaN(num) ? null : num;
+        }
+      };
+    }
+
+    // =========================================================================
+    // 7. RECHNER & RESPONSIVER CANVAS-FUNKTIONSPLOTTER (y = m*x + b)
+    // =========================================================================
+    function solvePercent() {
+      const gVal = document.getElementById('calc-g').value;
+      const wVal = document.getElementById('calc-w').value;
+      const pVal = document.getElementById('calc-p').value;
+      const out = document.getElementById('percent-result-box');
+
+      const hasG = gVal !== '' && !isNaN(Number(gVal));
+      const hasW = wVal !== '' && !isNaN(Number(wVal));
+      const hasP = pVal !== '' && !isNaN(Number(pVal));
+      const count = [hasG, hasW, hasP].filter(Boolean).length;
+
+      if (count < 2) {
+        out.innerHTML = 'Gib zwei beliebige Werte ein (z. B. G = 250 und p = 20), um das Ergebnis samt Rechenweg zu sehen.';
+        return;
+      }
+      if (count === 3) {
+        out.innerHTML = '<span class="text-amber-700 font-bold">Hinweis:</span> Bitte lasse das gesuchte Feld leer (nur 2 Felder ausfüllen).';
+        return;
+      }
+
+      const G = parseFloat(gVal);
+      const W = parseFloat(wVal);
+      const P = parseFloat(pVal);
+
+      if (hasG && hasP) {
+        const resW = +(G * (P / 100)).toFixed(4);
+        out.innerHTML = `
+          <div class="text-indigo-700 font-black text-base mb-1">Prozentwert W = ${resW}</div>
+          <div class="text-xs text-slate-600">Rechenweg: W = G · (p / 100) = ${G} · (${P} / 100) = <strong>${resW}</strong></div>
+        `;
+      } else if (hasG && hasW) {
+        if (G === 0) return;
+        const resP = +((W / G) * 100).toFixed(2);
+        out.innerHTML = `
+          <div class="text-indigo-700 font-black text-base mb-1">Prozentsatz p% = ${resP}%</div>
+          <div class="text-xs text-slate-600">Rechenweg: p% = (W / G) · 100 = (${W} / ${G}) · 100 = <strong>${resP}%</strong></div>
+        `;
+      } else if (hasW && hasP) {
+        if (P === 0) return;
+        const resG = +((W / P) * 100).toFixed(4);
+        out.innerHTML = `
+          <div class="text-indigo-700 font-black text-base mb-1">Grundwert G = ${resG}</div>
+          <div class="text-xs text-slate-600">Rechenweg: G = (W / p) · 100 = (${W} / ${P}) · 100 = <strong>${resG}</strong></div>
+        `;
+      }
+    }
+
+    function clearPercentCalc() {
+      document.getElementById('calc-g').value = '';
+      document.getElementById('calc-w').value = '';
+      document.getElementById('calc-p').value = '';
+      solvePercent();
+    }
+
+    function solvePythagoras() {
+      const mode = document.getElementById('pyth-mode').value;
+      const lbl1 = document.getElementById('pyth-lbl-1');
+      const lbl2 = document.getElementById('pyth-lbl-2');
+      const v1 = parseFloat(document.getElementById('pyth-in-1').value);
+      const v2 = parseFloat(document.getElementById('pyth-in-2').value);
+      const resBox = document.getElementById('pyth-result');
+
+      if (mode === 'c') {
+        lbl1.textContent = 'Kathete a (cm)';
+        lbl2.textContent = 'Kathete b (cm)';
+        if (isNaN(v1) || isNaN(v2) || v1 <= 0 || v2 <= 0) {
+          resBox.innerHTML = 'Bitte positive Längen für a und b eingeben.';
+          return;
+        }
+        const c = Math.sqrt(v1 * v1 + v2 * v2);
+        resBox.innerHTML = `
+          <strong class="text-indigo-700 text-base">Hypotenuse c = ${c.toFixed(2)} cm</strong><br/>
+          <span class="text-xs text-slate-600">Weg: c = √(${v1}² + ${v2}²) = √(${+(v1*v1).toFixed(2)} + ${+(v2*v2).toFixed(2)}) ≈ <strong>${c.toFixed(2)} cm</strong></span>
+        `;
+      } else {
+        lbl1.textContent = 'Hypotenuse c (cm)';
+        lbl2.textContent = 'Kathete b (cm)';
+        if (isNaN(v1) || isNaN(v2) || v1 <= 0 || v2 <= 0) {
+          resBox.innerHTML = 'Bitte positive Längen für c und b eingeben.';
+          return;
+        }
+        if (v1 <= v2) {
+          resBox.innerHTML = '<span class="text-rose-600 font-bold">Achtung:</span> Die Hypotenuse c muss immer länger sein als die Kathete b!';
+          return;
+        }
+        const a = Math.sqrt(v1 * v1 - v2 * v2);
+        resBox.innerHTML = `
+          <strong class="text-indigo-700 text-base">Kathete a = ${a.toFixed(2)} cm</strong><br/>
+          <span class="text-xs text-slate-600">Weg: a = √(${v1}² − ${v2}²) = √(${+(v1*v1).toFixed(2)} − ${+(v2*v2).toFixed(2)}) ≈ <strong>${a.toFixed(2)} cm</strong></span>
+        `;
+      }
+    }
+
+    function drawFunctionGraph() {
+      const m = parseFloat(document.getElementById('slider-m').value);
+      const b = parseFloat(document.getElementById('slider-b').value);
+
+      document.getElementById('val-m').textContent = m;
+      document.getElementById('val-b').textContent = b;
+
+      const sign = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+      const nullstelleText = m === 0
+        ? (b === 0 ? 'Alle x (liegt auf x-Achse)' : 'Keine Nullstelle (parallel zur x-Achse)')
+        : `N(${(-b / m).toFixed(2)} | 0)`;
+
+      document.getElementById('func-info-box').innerHTML = `
+        <div><span class="text-slate-500">Funktionsgleichung:</span> <strong class="text-slate-900 text-base">y = ${m} · x ${sign}</strong></div>
+        <div><span class="text-slate-500">y-Achsenabschnitt:</span> <strong class="text-indigo-700">S_y(0 | ${b})</strong></div>
+        <div><span class="text-slate-500">Nullstelle (y = 0):</span> <strong class="text-pink-600">${nullstelleText}</strong></div>
+      `;
+
+      const canvas = document.getElementById('func-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const size = Math.max(260, Math.floor(rect.width - 24));
+      canvas.width = size;
+      canvas.height = size;
+
+      const ctx = canvas.getContext('2d');
+      const center = size / 2;
+      const scale = size / 13; // -6.5 bis +6.5
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Gitterlinien
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Inter, sans-serif';
+
+      for (let i = -6; i <= 6; i++) {
+        const pos = center + i * scale;
+        ctx.beginPath();
+        ctx.moveTo(pos, 0);
+        ctx.lineTo(pos, size);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, pos);
+        ctx.lineTo(size, pos);
+        ctx.stroke();
+
+        if (i !== 0 && i % 2 === 0) {
+          ctx.fillText(String(i), pos - 6, center + 14);
+          ctx.fillText(String(i), center + 6, center - i * scale + 4);
+        }
+      }
+
+      // x- und y-Achse
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, center);
+      ctx.lineTo(size, center);
+      ctx.moveTo(center, 0);
+      ctx.lineTo(center, size);
+      ctx.stroke();
+
+      // Funktionsgerade mit Neon-Gradient
+      const grad = ctx.createLinearGradient(0, 0, size, 0);
+      grad.addColorStop(0, '#ff2a9d');
+      grad.addColorStop(0.5, '#e8f529');
+      grad.addColorStop(1, '#5b3df5');
+
+      const x1 = -7, y1 = m * x1 + b;
+      const x2 = 7, y2 = m * x2 + b;
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(center + x1 * scale, center - y1 * scale);
+      ctx.lineTo(center + x2 * scale, center - y2 * scale);
+      ctx.stroke();
+
+      // y-Achsenabschnitt Punkt
+      const py = center - b * scale;
+      ctx.fillStyle = '#e8f529';
+      ctx.beginPath();
+      ctx.arc(center, py, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Nullstelle Punkt
+      if (m !== 0) {
+        const xZero = -b / m;
+        if (xZero >= -6.2 && xZero <= 6.2) {
+          ctx.fillStyle = '#ff2a9d';
+          ctx.beginPath();
+          ctx.arc(center + xZero * scale, center, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (appState.activeMode === 'rechner') drawFunctionGraph();
+    });
+
+    // =========================================================================
+    // 8. 3D-KARTEIKARTEN (ACTIVE RECALL FLASHCARDS)
+    // =========================================================================
+    const flashcards = [
+      { cat: 'Prozentrechnung', q: 'Wie lautet die Grundformel für den Prozentwert W?', a: 'W = G · (p / 100)', hint: 'Grundwert mal Prozentsatz geteilt durch 100.' },
+      { cat: 'Prozentrechnung', q: 'Mit welcher Zahl multiplizierst du bei 25% Rabatt?', a: 'Mal 0,75', hint: '100% − 25% = 75% = 0,75.' },
+      { cat: 'Zinsrechnung', q: 'Wie berechnet man Zinsen für t Tage?', a: 'Z = K · (p / 100) · (t / 360)', hint: 'Ein Bankjahr hat immer 360 Tage.' },
+      { cat: 'Lineare Funktionen', q: 'Wofür stehen m und b in y = m · x + b?', a: 'm = Steigung, b = y-Achsenabschnitt', hint: 'b ist der Startwert bei x = 0.' },
+      { cat: 'Lineare Funktionen', q: 'Wie berechnet man die Nullstelle einer Funktion?', a: 'y = 0 setzen und nach x auflösen!', hint: 'Auf der x-Achse ist die Höhe y immer 0.' },
+      { cat: 'Geometrie', q: 'Wie lautet der Satz des Pythagoras?', a: 'a² + b² = c²', hint: 'Gilt nur bei 90°-Winkeln; c liegt gegenüber vom rechten Winkel.' },
+      { cat: 'Geometrie', q: 'Formeln für Kreisumfang U und Kreisfläche A?', a: 'U = 2 · π · r   |   A = π · r²', hint: 'Achtung: Erst Durchmesser d halbieren, um r zu bekommen!' },
+      { cat: 'Körper', q: 'Allgemeine Volumenformel für Quader, Prisma & Zylinder?', a: 'V = G · h_K', hint: 'Grundfläche mal Körperhöhe.' },
+      { cat: 'Wahrscheinlichkeit', q: 'Wie lautet die 1. und 2. Pfadregel im Baumdiagramm?', a: '1. Pfadregel: MAL (·)   |   2. Pfadregel: PLUS (+)', hint: 'Entlang des Pfades malnehmen, verschiedene Pfade zusammenzählen.' },
+      { cat: 'Statistik', q: 'Was ist der Unterschied zwischen Mittelwert und Median?', a: 'Mittelwert = Durchschnitt | Median = Mitte der sortierten Liste', hint: 'Für den Median die Zahlen immer zuerst der Größe nach ordnen!' },
+      { cat: 'Terme & Gleichungen', q: 'Was passiert bei einem Minus vor der Klammer: −(3x − 5)?', a: '−3x + 5', hint: 'Alle Vorzeichen in der Klammer drehen sich um!' },
+      { cat: 'Einheiten', q: 'Wie viele cm³ sind 1 Liter?', a: '1 Liter = 1 dm³ = 1.000 cm³', hint: 'Wichtige Umrechnung für Zylinder- und Quaderaufgaben!' }
+    ];
+
+    let fcIdx = 0;
+
+    function renderFlashcard() {
+      const cardEl = document.getElementById('flashcard');
+      if (!cardEl) return;
+      cardEl.classList.remove('flipped');
+      const item = flashcards[fcIdx];
+
+      setTimeout(() => {
+        document.getElementById('fc-category').textContent = item.cat;
+        document.getElementById('fc-front-text').textContent = item.q;
+        document.getElementById('fc-back-text').textContent = item.a;
+        document.getElementById('fc-hint-text').textContent = '💡 ' + item.hint;
+        document.getElementById('fc-index').textContent = fcIdx + 1;
+        document.getElementById('fc-total').textContent = flashcards.length;
+        document.getElementById('fc-mastered').textContent = appState.masteredCards.length;
+      }, 110);
+    }
+
+    function flipFlashcard() {
+      document.getElementById('flashcard').classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+      fcIdx = (fcIdx + 1) % flashcards.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      fcIdx = (fcIdx - 1 + flashcards.length) % flashcards.length;
+      renderFlashcard();
+    }
+
+    function markFlashcard(known) {
+      const pos = appState.masteredCards.indexOf(fcIdx);
+      if (known && pos === -1) {
+        appState.masteredCards.push(fcIdx);
+      } else if (!known && pos !== -1) {
+        appState.masteredCards.splice(pos, 1);
+      }
+      saveState();
+      updateTopBarUI();
+      nextFlashcard();
+    }
+
+    // =========================================================================
+    // 9. INITIALISIERUNG
+    // =========================================================================
+    function syncAllUI() {
+      renderLearningPath();
+      updateStrategyUI();
+      renderCheatsheet();
+      renderFlashcard();
+      solvePythagoras();
+      selectMode(appState.activeMode || 'trainer');
+      updateTopBarUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      createScratchpad('quiz-sheet-mount', 'quiz');
+      createCalculator('quiz-calc-mount', 'quiz');
+      createScratchpad('free-sheet-mount', 'free');
+      createCalculator('free-calc-mount', 'free');
+
+      syncAllUI();
+      generateNewQuestion();
+    });
+  </script>
+</body>
+</html>
